@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="section">
+  <div class="container container--sm">
+    <h1 class="section__title">404</h1>
+    <p class="section__lead">{% trans "Сторінку не знайдено." %}</p>
+    <a class="btn btn--outline" href="{% url 'core:home' %}">{% trans "На головну" %}</a>
+  </div>
+</section>
+{% endblock %}

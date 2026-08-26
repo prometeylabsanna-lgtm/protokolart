@@ -1,0 +1,74 @@
+{% load i18n pa_content %}
+<header class="site-header">
+  <div class="site-header__inner container">
+    <div class="site-header__left">
+      <button type="button" class="site-header__geo" data-geo-open aria-expanded="false">
+        <span class="site-header__geo-pin" aria-hidden="true"></span>
+        <span>{% if geo_region %}{{ geo_region.get_display_name }}{% else %}{{ site_settings.get_default_city }}{% endif %}</span>
+      </button>
+      {% if site_settings.phone %}
+      <a class="site-header__phone" href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.phone }}</a>
+      {% endif %}
+    </div>
+
+    <a class="site-header__brand" href="{% url 'core:home' %}">
+      {% trans "ПроТокол" %} <span class="site-header__brand-accent">{% trans "Арт" %}</span>
+    </a>
+
+    <div class="site-header__right">
+      <nav class="site-header__nav" aria-label="{% trans 'Головна навігація' %}">
+        <a class="site-header__nav-link" href="{% url 'directions:protocol' %}">{% trans "Протокол" %}</a>
+        <a class="site-header__nav-link" href="{% url 'directions:thanks' %}">{% trans "Подяки" %}</a>
+        <a class="site-header__nav-link" href="{% url 'directions:institutions' %}">{% trans "Установи" %}</a>
+        <a class="site-header__nav-link" href="{% url 'directions:hotels' %}">{% trans "Готелі" %}</a>
+        <a class="site-header__nav-link" href="{% url 'blog:list' %}">{% trans "Блог" %}</a>
+      </nav>
+
+      <div class="site-header__lang" data-qa="lang-switch">
+        {% get_current_language as CURRENT_LANG %}
+        <form action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% switch_language_url 'uk' %}">
+          <button type="submit" name="language" value="uk" class="site-header__lang-link{% if CURRENT_LANG == 'uk' %} is-active{% endif %}">UA</button>
+        </form>
+        <form action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% switch_language_url 'en' %}">
+          <button type="submit" name="language" value="en" class="site-header__lang-link{% if CURRENT_LANG == 'en' %} is-active{% endif %}">EN</button>
+        </form>
+      </div>
+
+      <button type="button" class="btn btn--outline site-header__cta" data-lead-open data-lead-source="{{ lead_source|default:'home' }}">
+        {% trans "Замовити розрахунок" %}
+      </button>
+
+      <button type="button" class="site-header__menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
+        <span class="site-header__menu-icon" aria-hidden="true"></span>
+        {% trans "Меню" %}
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu__top">
+    <span class="mobile-menu__label">{% trans "Меню" %}</span>
+    <button type="button" class="mobile-menu__close" data-menu-close>{% trans "Закрити" %} ✕</button>
+  </div>
+  <nav class="mobile-menu__nav" aria-label="{% trans 'Мобільне меню' %}">
+    <a class="mobile-menu__link" href="{% url 'core:home' %}">{% trans "Вітрина" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:protocol' %}">{% trans "Офіційний протокол" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:thanks' %}">{% trans "Подяки та грамоти" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:institutions' %}">{% trans "Установи та бізнес" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:hotels' %}">{% trans "Для готелів та колиб" %}</a>
+    <a class="mobile-menu__link" href="{% url 'blog:list' %}">{% trans "Блог" %}</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    {% if site_settings.phone %}
+    <a href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.phone }}</a>
+    {% endif %}
+    <button type="button" class="btn btn--primary-dark" data-lead-open data-lead-source="{{ lead_source|default:'home' }}">
+      {% trans "Замовити розрахунок" %}
+    </button>
+  </div>
+</div>

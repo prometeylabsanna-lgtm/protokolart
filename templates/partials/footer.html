@@ -1,0 +1,52 @@
+{% load i18n %}
+<footer class="site-footer">
+  <div class="site-footer__grid container">
+    <div class="site-footer__media media-frame media-frame--4-3">
+      <div class="media-frame__placeholder">{% trans "Фото майстерні" %}</div>
+    </div>
+    <div>
+      <h2 class="site-footer__title">
+        {% trans "Розрахуємо ваш" %}<br>
+        <span class="site-footer__title-accent">{% trans "проєкт" %}</span> {% trans "під формат" %}
+      </h2>
+      <p class="site-footer__text">
+        {% trans "Надішліть завдання — повернемось із форматом, тиражем і термінами. Формати A4 та A3, прямий друк по дереву." %}
+      </p>
+      <button type="button" class="btn btn--outline-light" data-lead-open data-lead-source="{{ lead_source|default:'home' }}">
+        {% trans "Замовити розрахунок" %}
+      </button>
+
+      <div class="site-footer__links">
+        <div>
+          <p class="site-footer__group-title">{% trans "Напрями" %}</p>
+          <div class="site-footer__group-links">
+            <a href="{% url 'directions:protocol' %}">{% trans "Офіційний протокол" %}</a>
+            <a href="{% url 'directions:thanks' %}">{% trans "Подяки та грамоти" %}</a>
+            <a href="{% url 'directions:institutions' %}">{% trans "Установи та бізнес" %}</a>
+            <a href="{% url 'directions:hotels' %}">{% trans "Готелі та колиби" %}</a>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__group-title">{% trans "Матеріали" %}</p>
+          <div class="site-footer__group-links">
+            <a href="{% url 'blog:list' %}">{% trans "Блог" %}</a>
+            <a href="{% url 'core:home' %}">{% trans "Вітрина" %}</a>
+            <span>A4 / A3</span>
+          </div>
+        </div>
+        <div>
+          <p class="site-footer__group-title">{% trans "Контакти" %}</p>
+          <div class="site-footer__group-links">
+            {% if site_settings.phone %}<a href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.phone }}</a>{% endif %}
+            <span>{{ site_settings.domain }}</span>
+            {% if site_settings.address_uk %}<span>{{ site_settings.address_uk }}</span>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom container">
+    <span>© {% trans "ПроТокол Арт" %}</span>
+    <span>{% trans "Картини на дереві · прямий друк" %}</span>
+  </div>
+</footer>

@@ -1,0 +1,69 @@
+:root {
+  --color-bg: #fdfbf7;
+  --color-bg-soft: #f5f2ec;
+  --color-surface: #f1ede6;
+  --color-surface-alt: #efeae1;
+  --color-surface-warm: #eae4da;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #6e675f;
+  --color-ink-body: #4a443e;
+  --color-accent: #a8825c;
+  --color-accent-soft: #c0a181;
+  --color-line: #e3ded5;
+  --color-line-soft: #efeae1;
+  --color-line-input: #d7d0c4;
+  --color-footer: #1c1a18;
+  --color-footer-surface: #262320;
+  --color-hero-bg: #2a2622;
+  --color-white: #fdfbf7;
+  --color-overlay: rgba(20, 18, 16, 0.72);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-ui: "Montserrat", system-ui, sans-serif;
+
+  --text-label: clamp(0.5625rem, 0.5rem + 0.2vw, 0.625rem);
+  --text-ui-sm: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
+  --text-body-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-body: clamp(0.875rem, 0.84rem + 0.2vw, 0.9375rem);
+  --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --text-h3: clamp(1.625rem, 1.4rem + 1.2vw, 2.625rem);
+  --text-h2: clamp(1.75rem, 1.5rem + 1.5vw, 2.875rem);
+  --text-h1: clamp(2.5rem, 1.8rem + 3.5vw, 6.5rem);
+  --text-brand: clamp(1.1875rem, 1rem + 0.8vw, 1.75rem);
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-section: clamp(3.5rem, 6vw, 7.5rem);
+  --space-inline: clamp(1.25rem, 4vw, 4rem);
+  --header-height: clamp(3.75rem, 7vw, 5.25rem);
+
+  --container-sm: 40rem;
+  --container-md: 50rem;
+  --container-lg: 80rem;
+  --container-xl: 90rem;
+
+  --radius-pill: 999px;
+  --shadow-modal: 0 10px 40px rgba(28, 26, 24, 0.1);
+  --shadow-floating: 0 6px 24px rgba(28, 26, 24, 0.18);
+
+  --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-accent);
+  --transition-base: 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --space-section: clamp(4rem, 7vw, 7.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --space-inline: clamp(2rem, 5vw, 4rem);
+  }
+}

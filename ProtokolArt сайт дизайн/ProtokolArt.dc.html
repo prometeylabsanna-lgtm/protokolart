@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #FDFBF7; color: #1A1A1A; font-family: 'Montserrat', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+  a { color: #1A1A1A; text-decoration: none; }
+  a:hover { color: #A8825C; }
+  * { box-sizing: border-box; }
+  @keyframes haloIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FDFBF7">
+
+  <header style="position:sticky;top:0;z-index:40;background:rgba(253,251,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid #E3DED5;padding-top:env(safe-area-inset-top)">
+    <div style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,48px);height:clamp(60px,7vw,84px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px">
+      <div style="display:flex;align-items:center;gap:20px;min-width:0">
+        <button onClick="{{ toggleGeo }}" style="display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:0;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6E675F;min-height:44px">
+          <span style="display:inline-block;width:9px;height:9px;border:1px solid #A8825C;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></span>
+          <span>{{ cityLabel }}</span>
+        </button>
+        <a href="tel:+380000000000" style="font-size:11px;letter-spacing:.1em;color:#6E675F;display:{{ inlineOnWide }}">+380 (00) 000-00-00</a>
+      </div>
+      <a onClick="{{ goHome }}" style="cursor:pointer;text-align:center;line-height:1.05">
+        <span style="display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.6vw,28px);letter-spacing:.01em">ПроТокол <span style="color:#C0A181">Арт</span></span>
+      </a>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2vw,28px)">
+        <nav style="display:{{ wideNav }};align-items:center;gap:clamp(14px,1.8vw,26px)">
+          <a onClick="{{ goProtocol }}" style="cursor:pointer;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Протокол</a>
+          <a onClick="{{ goThanks }}" style="cursor:pointer;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Подяки</a>
+          <a onClick="{{ goInstitutions }}" style="cursor:pointer;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Установи</a>
+          <a onClick="{{ goHotels }}" style="cursor:pointer;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Готелі</a>
+          <a onClick="{{ goBlog }}" style="cursor:pointer;font-size:10px;letter-spacing:.16em;text-transform:uppercase">Блог</a>
+        </nav>
+        <button onClick="{{ openHeaderForm }}" style="display:{{ inlineOnWide }};background:none;border:1px solid #A8825C;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:13px 20px;cursor:pointer">Замовити розрахунок</button>
+        <button onClick="{{ toggleMenu }}" style="display:{{ narrowOnly }};align-items:center;gap:8px;background:none;border:0;padding:0 0 0 4px;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#1A1A1A;min-height:44px">
+          <span style="display:block;width:20px;border-top:1px solid #1A1A1A;border-bottom:1px solid #1A1A1A;height:6px"></span>
+          {{ menuLabel }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:#FDFBF7;padding:calc(24px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;animation:riseIn .3s ease both">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E3DED5;padding-bottom:18px">
+        <span style="font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#6E675F">Меню</span>
+        <button onClick="{{ toggleMenu }}" style="background:none;border:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0">Закрити ✕</button>
+      </div>
+      <nav style="display:flex;flex-direction:column;gap:0;margin-top:8px">
+        <a onClick="{{ goHome }}" style="cursor:pointer;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;padding:18px 0;border-bottom:1px solid #EFEAE1">Вітрина</a>
+        <a onClick="{{ goProtocol }}" style="cursor:pointer;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;padding:18px 0;border-bottom:1px solid #EFEAE1">Офіційний протокол</a>
+        <a onClick="{{ goThanks }}" style="cursor:pointer;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;padding:18px 0;border-bottom:1px solid #EFEAE1">Подяки та грамоти</a>
+        <a onClick="{{ goInstitutions }}" style="cursor:pointer;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;padding:18px 0;border-bottom:1px solid #EFEAE1">Установи та бізнес</a>
+        <a onClick="{{ goHotels }}" style="cursor:pointer;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;padding:18px 0;border-bottom:1px solid #EFEAE1">Для готелів та колиб</a>
+        <a onClick="{{ goBlog }}" style="cursor:pointer;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;padding:18px 0;border-bottom:1px solid #EFEAE1">Блог</a>
+      </nav>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:16px;padding-top:28px">
+        <a href="tel:+380000000000" style="font-size:12px;letter-spacing:.1em;color:#6E675F">+380 (00) 000-00-00</a>
+        <button onClick="{{ openMenuForm }}" style="width:100%;background:#1C1A18;border:1px solid #1C1A18;color:#FDFBF7;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:19px 20px;cursor:pointer">Замовити розрахунок</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ГОЛОВНА -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <section style="position:relative;width:100%;height:clamp(560px,92svh,900px);overflow:hidden;background:#2A2622">
+      <div style="position:absolute;inset:0">
+        <image-slot id="pa-hero-video" shape="rect" placeholder="Відео: 3D-процес створення картини на дереві — full-bleed, loop"></image-slot>
+      </div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,18,16,.42) 0%,rgba(20,18,16,.18) 38%,rgba(20,18,16,.72) 100%)"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,6vw,72px);pointer-events:none">
+        <div style="animation:haloIn .8s ease both;pointer-events:auto;margin-bottom:clamp(28px,5vh,52px)">
+          <button aria-label="Відтворити" style="width:clamp(62px,8vw,86px);height:clamp(62px,8vw,86px);border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);backdrop-filter:blur(6px);cursor:pointer;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:4px">▶</button>
+        </div>
+        <span style="font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:rgba(255,255,255,.72);animation:riseIn .7s .1s ease both">Прямий друк · A4 / A3</span>
+        <h1 style="margin:14px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#FDFBF7;font-size:clamp(40px,9vw,104px);line-height:.98;letter-spacing:-.01em;animation:riseIn .7s .18s ease both">ПроТокол Арт</h1>
+        <p style="margin:clamp(16px,2.4vh,26px) 0 0;max-width:560px;color:rgba(253,251,247,.86);font-size:clamp(14px,1.5vw,17px);font-weight:300;line-height:1.7;animation:riseIn .7s .26s ease both">Дизайнерські картини на дереві. Офіційний протокол, подяки та відзнаки, оформлення установ і бізнесу.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:clamp(24px,4vh,40px);pointer-events:auto;animation:riseIn .7s .34s ease both">
+          <button onClick="{{ openHeroForm }}" style="background:#FDFBF7;border:1px solid #FDFBF7;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:19px 30px;cursor:pointer;min-height:52px">Замовити розрахунок</button>
+          <a onClick="{{ goProtocol }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#FDFBF7;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid rgba(253,251,247,.5);padding-bottom:6px;min-height:44px">Дивитися напрями ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom:1px solid #E3DED5">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,64px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <div style="padding:clamp(12px,2vw,20px) clamp(16px,3vw,36px);text-align:center">
+          <p style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.2vw,25px)">Прямий друк по дереву</p>
+          <p style="margin:10px 0 0;font-size:12.5px;font-weight:300;line-height:1.75;color:#6E675F">Зображення входить у структуру деревини — без плівок і наклейок.</p>
+        </div>
+        <div style="padding:clamp(12px,2vw,20px) clamp(16px,3vw,36px);text-align:center;border-left:1px solid #E3DED5">
+          <p style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.2vw,25px)">Формати A4 та A3</p>
+          <p style="margin:10px 0 0;font-size:12.5px;font-weight:300;line-height:1.75;color:#6E675F">Єдиний стандарт для комплектів і серій будь-якого тиражу.</p>
+        </div>
+        <div style="padding:clamp(12px,2vw,20px) clamp(16px,3vw,36px);text-align:center;border-left:1px solid #E3DED5">
+          <p style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.2vw,25px)">Ручне доопрацювання</p>
+          <p style="margin:10px 0 0;font-size:12.5px;font-weight:300;line-height:1.75;color:#6E675F">Шліфування, кромка, олія — кожна робота проходить майстерню.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1440px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(20px,5vw,64px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(32px,5vw,56px)">
+        <div>
+          <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Три напрями</span>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(30px,5vw,54px);line-height:1.08">Оберіть свій<br /><span style="color:#C0A181">напрям</span> роботи</h2>
+        </div>
+        <p style="margin:0;max-width:340px;font-size:13px;font-weight:300;line-height:1.8;color:#6E675F">Кожен напрям має власні формати, тиражі та терміни. Розрахунок робимо під конкретне завдання.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column">
+        <a onClick="{{ goProtocol }}" style="cursor:pointer;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,44px) 0;border-top:1px solid #E3DED5">
+          <div style="aspect-ratio:4/3;position:relative;background:#F1EDE6">
+            <image-slot id="pa-dir-protocol" shape="rect" placeholder="Протокольний комплект — замінити реальним фото"></image-slot>
+          </div>
+          <div>
+            <span style="font-family:'Playfair Display',serif;font-style:italic;color:#A8825C;font-size:15px">01</span>
+            <h3 style="margin:8px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,42px);line-height:1.1">Офіційний протокол</h3>
+            <p style="margin:14px 0 0;max-width:440px;font-size:13.5px;font-weight:300;line-height:1.85;color:#6E675F">Нагородні та протокольні комплекти для громад, ОТГ і державних установ. Єдине оформлення для серії подій.</p>
+            <span style="display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #A8825C;padding-bottom:6px">Перейти до напряму ↗</span>
+          </div>
+        </a>
+        <a onClick="{{ goThanks }}" style="cursor:pointer;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,44px) 0;border-top:1px solid #E3DED5">
+          <div>
+            <span style="font-family:'Playfair Display',serif;font-style:italic;color:#A8825C;font-size:15px">02</span>
+            <h3 style="margin:8px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,42px);line-height:1.1">Подяки та грамоти</h3>
+            <p style="margin:14px 0 0;max-width:440px;font-size:13.5px;font-weight:300;line-height:1.85;color:#6E675F">Подяки, грамоти та відзнаки з індивідуальним оформленням — від однієї роботи до тиражу на подію.</p>
+            <span style="display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #A8825C;padding-bottom:6px">Перейти до напряму ↗</span>
+          </div>
+          <div style="aspect-ratio:4/3;position:relative;background:#F1EDE6">
+            <image-slot id="pa-dir-thanks" shape="rect" placeholder="Подяка на дереві — замінити реальним фото"></image-slot>
+          </div>
+        </a>
+        <a onClick="{{ goInstitutions }}" style="cursor:pointer;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,44px) 0;border-top:1px solid #E3DED5;border-bottom:1px solid #E3DED5">
+          <div style="aspect-ratio:4/3;position:relative;background:#F1EDE6">
+            <image-slot id="pa-dir-inst" shape="rect" placeholder="Оформлення інтер'єру установи — замінити реальним фото"></image-slot>
+          </div>
+          <div>
+            <span style="font-family:'Playfair Display',serif;font-style:italic;color:#A8825C;font-size:15px">03</span>
+            <h3 style="margin:8px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,42px);line-height:1.1">Установи та бізнес</h3>
+            <p style="margin:14px 0 0;max-width:440px;font-size:13.5px;font-weight:300;line-height:1.85;color:#6E675F">Музеї, освіта, адміністративні установи, HoReCa та офіси. Серії робіт під інтер'єр і айдентику.</p>
+            <span style="display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #A8825C;padding-bottom:6px">Перейти до напряму ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section style="background:#F5F2EC">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(28px,5vw,72px);align-items:center">
+        <div style="aspect-ratio:4/5;position:relative;background:#EAE4DA">
+          <image-slot id="pa-review-work" shape="rect" placeholder="Картина + підпис — приклад роботи"></image-slot>
+        </div>
+        <div>
+          <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Приклад роботи</span>
+          <h2 style="margin:14px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(28px,4.4vw,46px);line-height:1.1">Комплект подяк<br />для громади</h2>
+          <p style="margin:18px 0 0;font-size:13.5px;font-weight:300;line-height:1.9;color:#6E675F;max-width:460px">Серія з 24 робіт формату A4, єдине оформлення, персональні підписи. Виготовлення — 9 днів.</p>
+          <div style="margin-top:clamp(26px,4vw,40px);padding-top:26px;border-top:1px solid #E3DED5">
+            <p style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,2.2vw,22px);line-height:1.55;max-width:480px">«Отримали саме той рівень, який очікували від офіційного вручення. Роботи виглядають як частина події, а не як сувенір.»</p>
+            <p style="margin:16px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6E675F">Замовник · відділ культури · [місце для реального підпису]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:960px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(20px,5vw,64px)">
+      <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Питання та відповіді</span>
+      <h2 style="margin:12px 0 clamp(26px,4vw,44px);font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(28px,4.4vw,46px)">Часті питання</h2>
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
+        <div style="border-top:1px solid #E3DED5">
+          <button onClick="{{ f.toggle }}" style="width:100%;background:none;border:0;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;text-align:left;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:400;color:#1A1A1A;min-height:56px">
+            <span>{{ f.q }}</span>
+            <span style="font-size:18px;color:#A8825C;flex:none">{{ f.sign }}</span>
+          </button>
+          <p style="display:{{ f.display }};margin:0;padding:0 0 26px;max-width:660px;font-size:13.5px;font-weight:300;line-height:1.9;color:#6E675F">{{ f.a }}</p>
+        </div>
+      </sc-for>
+      <div style="border-top:1px solid #E3DED5"></div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- НАПРЯМИ: /protocol/ /thanks/ /institutions/ -->
+  <sc-if value="{{ isDirection }}" hint-placeholder-val="{{ false }}">
+  <main>
+    <section style="position:relative;border-bottom:1px solid #E3DED5">
+      <div style="max-width:1440px;margin:0 auto;padding:clamp(36px,6vw,80px) clamp(20px,5vw,64px) 0">
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6E675F;display:flex;gap:10px;align-items:center">
+          <a onClick="{{ goHome }}" style="cursor:pointer">Вітрина</a><span style="color:#C9C1B4">/</span><span>{{ p.label }}</span>
+        </div>
+        <h1 style="margin:clamp(20px,3vw,34px) 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(36px,7vw,84px);line-height:1.02;max-width:15ch">{{ p.title }}</h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,56px);align-items:end;margin:clamp(24px,4vw,44px) 0 clamp(32px,5vw,56px)">
+          <p style="margin:0;font-size:14px;font-weight:300;line-height:1.9;color:#6E675F;max-width:520px">{{ p.text }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start">
+            <button onClick="{{ openPageForm }}" style="background:none;border:1px solid #A8825C;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:19px 28px;cursor:pointer;min-height:52px">Замовити розрахунок</button>
+          </div>
+        </div>
+      </div>
+      <div style="width:100%;height:clamp(280px,52vh,620px);position:relative;background:#EAE4DA">
+        <image-slot id="{{ p.heroSlot }}" shape="rect" placeholder="Головне фото напряму — замінити реальним фото"></image-slot>
+      </div>
+    </section>
+
+    <section style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px);border-bottom:1px solid #E3DED5">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,48px);align-items:center">
+        <div>
+          <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Ваш регіон</span>
+          <p style="margin:12px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(21px,2.8vw,30px);line-height:1.3">{{ geoHeadline }}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;font-size:13px;font-weight:300;line-height:1.85;color:#6E675F">{{ p.geoText }}</p>
+          <button onClick="{{ toggleGeo }}" style="align-self:flex-start;background:none;border:0;padding:0;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1A1A1A;border-bottom:1px solid #A8825C;padding-bottom:6px;min-height:44px">Змінити регіон ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1440px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(20px,5vw,64px)">
+      <h2 style="margin:0 0 clamp(26px,4vw,48px);font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,44px)">{{ p.galleryTitle }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(16px,2.5vw,32px)">
+        <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="3">
+          <div>
+            <div style="aspect-ratio:3/4;position:relative;background:#EFEAE1">
+              <image-slot id="{{ it.id }}" shape="rect" placeholder="Фото роботи — замінити пізніше"></image-slot>
+            </div>
+            <p style="margin:16px 0 0;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase"><span style="border-bottom:1px solid #A8825C;padding-bottom:5px">{{ it.label }}</span></p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="background:#F5F2EC">
+      <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,5vw,72px);align-items:center">
+        <div style="aspect-ratio:1/1;position:relative;background:#EAE4DA">
+          <image-slot id="{{ p.reviewSlot }}" shape="rect" placeholder="Картина + підпис клієнта"></image-slot>
+        </div>
+        <div>
+          <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Відгук</span>
+          <p style="margin:16px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.6vw,28px);line-height:1.5">{{ p.quote }}</p>
+          <p style="margin:20px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6E675F">{{ p.author }}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ГОТЕЛІ -->
+  <sc-if value="{{ isHotels }}" hint-placeholder-val="{{ false }}">
+  <main>
+    <section style="position:relative;width:100%;height:clamp(440px,78svh,780px);overflow:hidden;background:#2A2622">
+      <div style="position:absolute;inset:0">
+        <image-slot id="pa-hotels-hero" shape="rect" placeholder="Інтер'єр готелю / колиби з картинами на дереві"></image-slot>
+      </div>
+      <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,18,16,.34),rgba(20,18,16,.7))"></div>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);pointer-events:none">
+        <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7)">B2B напрям</span>
+        <h1 style="margin:14px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#FDFBF7;font-size:clamp(34px,7vw,76px);line-height:1.03;max-width:16ch">Для готелів<br />та колиб</h1>
+        <p style="margin:16px 0 0;max-width:520px;color:rgba(253,251,247,.85);font-size:14px;font-weight:300;line-height:1.85">Серійне оформлення номерів, ресторацій і зон рецепції. Оптові умови та єдиний стиль для всього об'єкта.</p>
+        <div style="margin-top:26px;pointer-events:auto">
+          <button onClick="{{ openHotelForm }}" style="background:#FDFBF7;border:1px solid #FDFBF7;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:19px 30px;cursor:pointer;min-height:52px">Замовити розрахунок</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,100px) clamp(20px,5vw,64px);border-bottom:1px solid #E3DED5">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px)">
+        <div>
+          <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Умови співпраці</span>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,44px);line-height:1.1">Оптові пакети<br />для об'єктів</h2>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid #E3DED5">
+            <span style="font-size:13px">Пакет «Номерний фонд»</span><span style="font-size:12px;color:#6E675F;text-align:right">від 20 робіт · A4/A3 · єдина серія</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid #E3DED5">
+            <span style="font-size:13px">Пакет «Ресторація»</span><span style="font-size:12px;color:#6E675F;text-align:right">від 10 робіт · авторський сюжет</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid #E3DED5">
+            <span style="font-size:13px">Пакет «Рецепція та зони»</span><span style="font-size:12px;color:#6E675F;text-align:right">індивідуальний формат</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid #E3DED5;border-bottom:1px solid #E3DED5">
+            <span style="font-size:13px">Брендування інтер'єру</span><span style="font-size:12px;color:#6E675F;text-align:right">логотип, айдентика об'єкта</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width:1440px;margin:0 auto;padding:clamp(48px,7vw,100px) clamp(20px,5vw,64px)">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(24px,4vw,44px)">
+        <h2 style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,44px)">Реалізовані об'єкти</h2>
+        <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6E675F">Гортайте · натисніть для збільшення</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(14px,2vw,26px)">
+        <sc-for list="{{ gridShots }}" as="s" hint-placeholder-count="6">
+          <div onClick="{{ s.open }}" style="cursor:zoom-in">
+            <div style="aspect-ratio:1/1;position:relative;background:#EFEAE1">
+              <image-slot id="{{ s.id }}" shape="rect" placeholder="Фото об'єкта — замінити пізніше"></image-slot>
+            </div>
+            <p style="margin:14px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase"><span style="border-bottom:1px solid #A8825C;padding-bottom:5px">{{ s.label }}</span></p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) clamp(48px,7vw,100px)">
+      <div style="border-top:1px solid #E3DED5;padding-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,48px);align-items:center">
+        <div>
+          <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Ваш регіон</span>
+          <p style="margin:12px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(21px,2.8vw,30px)">{{ geoHeadline }}</p>
+        </div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.85;color:#6E675F">Покажемо об'єкти поблизу та розрахуємо логістику до вашої локації.</p>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- БЛОГ: список -->
+  <sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(20px,5vw,64px) clamp(56px,8vw,110px)">
+    <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6E675F;display:flex;gap:10px">
+      <a onClick="{{ goHome }}" style="cursor:pointer">Вітрина</a><span style="color:#C9C1B4">/</span><span>Блог</span>
+    </div>
+    <h1 style="margin:clamp(18px,3vw,30px) 0 clamp(28px,4vw,52px);font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(34px,6vw,72px);line-height:1.05">Журнал майстерні</h1>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(24px,4vw,52px)">
+      <sc-for list="{{ posts }}" as="post" hint-placeholder-count="6">
+        <a onClick="{{ post.open }}" style="cursor:pointer;display:block;border-top:1px solid #E3DED5;padding-top:22px">
+          <div style="aspect-ratio:3/2;position:relative;background:#EFEAE1">
+            <image-slot id="{{ post.id }}" shape="rect" placeholder="Обкладинка статті — замінити пізніше"></image-slot>
+          </div>
+          <span style="display:block;margin-top:18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#A8825C">{{ post.meta }}</span>
+          <h2 style="margin:10px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(21px,2.6vw,28px);line-height:1.25">{{ post.title }}</h2>
+          <p style="margin:12px 0 0;font-size:13px;font-weight:300;line-height:1.85;color:#6E675F">{{ post.lead }}</p>
+          <span style="display:inline-block;margin-top:16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #A8825C;padding-bottom:5px">Читати ↗</span>
+        </a>
+      </sc-for>
+    </div>
+    <div style="text-align:center;margin-top:clamp(40px,6vw,80px)">
+      <button style="background:none;border:1px solid #A8825C;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:19px 44px;cursor:pointer;min-height:52px">Ще</button>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- БЛОГ: стаття -->
+  <sc-if value="{{ isPost }}" hint-placeholder-val="{{ false }}">
+  <main>
+    <div style="max-width:760px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(20px,5vw,40px) 0">
+      <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#6E675F;display:flex;flex-wrap:wrap;gap:10px">
+        <a onClick="{{ goHome }}" style="cursor:pointer">Вітрина</a><span style="color:#C9C1B4">/</span><a onClick="{{ goBlog }}" style="cursor:pointer">Блог</a><span style="color:#C9C1B4">/</span><span>Друк по дереву</span>
+      </div>
+      <span style="display:block;margin-top:clamp(20px,3vw,34px);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#A8825C">Технологія · 12 серпня</span>
+      <h1 style="margin:14px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(30px,5.4vw,58px);line-height:1.08">Чому прямий друк по дереву тримає колір роками</h1>
+      <p style="margin:20px 0 0;font-size:16px;font-weight:300;line-height:1.85;color:#4A443E">Деревина — не папір: вона дихає, змінює тон і по-різному приймає фарбу. Розповідаємо, що відбувається з зображенням у перші години після друку та чому підготовка поверхні важливіша за саме зображення.</p>
+    </div>
+    <div style="width:100%;height:clamp(240px,46vh,540px);position:relative;background:#EAE4DA;margin:clamp(28px,4vw,56px) 0">
+      <image-slot id="pa-post-hero" shape="rect" placeholder="Фото: майстерня, друк по дереву"></image-slot>
+    </div>
+    <div style="max-width:680px;margin:0 auto;padding:0 clamp(20px,5vw,40px) clamp(56px,8vw,110px)">
+      <h2 style="margin:0 0 14px;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(23px,3vw,32px)">Підготовка поверхні</h2>
+      <p style="margin:0 0 22px;font-size:15px;font-weight:300;line-height:1.95;color:#4A443E">Перед друком щит проходить дві стадії шліфування. Перша знімає ворс, друга вирівнює структуру так, щоб фарба лягала однаково і на м'яких, і на щільних ділянках волокна.</p>
+      <p style="margin:0 0 32px;font-size:15px;font-weight:300;line-height:1.95;color:#4A443E">Далі йде контроль вологості. Якщо матеріал вологіший за норму, зображення після висихання дає мікророзтяг — його не видно одразу, але помітно через кілька місяців.</p>
+      <blockquote style="margin:0 0 32px;padding:26px 0;border-top:1px solid #E3DED5;border-bottom:1px solid #E3DED5;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.6vw,26px);line-height:1.5">Прямий друк не лежить на поверхні — він входить у верхній шар деревини разом із текстурою.</blockquote>
+      <h2 style="margin:0 0 14px;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(23px,3vw,32px)">Формат і читабельність</h2>
+      <p style="margin:0 0 22px;font-size:15px;font-weight:300;line-height:1.95;color:#4A443E">A4 і A3 — не випадковий вибір. Ці формати тримають масштаб тексту в офіційних документах і дозволяють збирати серії, де всі роботи виглядають як один комплект.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:36px 0">
+        <div style="aspect-ratio:1/1;position:relative;background:#EFEAE1"><image-slot id="pa-post-i1" shape="rect" placeholder="Деталь текстури"></image-slot></div>
+        <div style="aspect-ratio:1/1;position:relative;background:#EFEAE1"><image-slot id="pa-post-i2" shape="rect" placeholder="Інструменти майстерні"></image-slot></div>
+      </div>
+      <p style="margin:0;font-size:15px;font-weight:300;line-height:1.95;color:#4A443E">Якщо ви плануєте серію під конкретну подію — надішліть завдання, і ми порахуємо терміни та формат під ваш тираж.</p>
+      <div style="margin-top:36px;padding-top:28px;border-top:1px solid #E3DED5">
+        <button onClick="{{ openBlogForm }}" style="background:none;border:1px solid #A8825C;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:19px 28px;cursor:pointer;min-height:52px">Замовити розрахунок</button>
+      </div>
+    </div>
+    <div style="position:fixed;right:clamp(16px,3vw,32px);bottom:calc(clamp(16px,3vw,32px) + env(safe-area-inset-bottom));z-index:30">
+      <button onClick="{{ openBlogForm }}" style="background:#1C1A18;border:1px solid #1C1A18;color:#FDFBF7;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:17px 22px;cursor:pointer;min-height:52px;box-shadow:0 6px 24px rgba(28,26,24,.18)">Замовити розрахунок</button>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ТЕМНИЙ ФУТЕР -->
+  <footer style="background:#1C1A18;color:#FDFBF7">
+    <div style="max-width:1440px;margin:0 auto;padding:clamp(48px,7vw,104px) clamp(20px,5vw,64px) clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,5vw,72px)">
+      <div style="aspect-ratio:4/3;position:relative;background:#262320">
+        <image-slot id="pa-footer-shot" shape="rect" placeholder="Фото майстерні — замінити пізніше"></image-slot>
+      </div>
+      <div>
+        <h2 style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4vw,44px);line-height:1.12">Розрахуємо ваш<br /><span style="color:#C0A181">проєкт</span> під формат</h2>
+        <p style="margin:18px 0 0;max-width:420px;font-size:13px;font-weight:300;line-height:1.9;color:rgba(253,251,247,.66)">Надішліть завдання — повернемось із форматом, тиражем і термінами. Формати A4 та A3, прямий друк по дереву.</p>
+        <button onClick="{{ openFooterForm }}" style="margin-top:26px;background:none;border:1px solid rgba(253,251,247,.5);color:#FDFBF7;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:19px 28px;cursor:pointer;min-height:52px">Замовити розрахунок</button>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:28px;margin-top:clamp(36px,5vw,64px)">
+          <div>
+            <p style="margin:0 0 16px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#A8825C">Напрями</p>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;color:rgba(253,251,247,.72)">
+              <a onClick="{{ goProtocol }}" style="cursor:pointer;color:rgba(253,251,247,.72)">Офіційний протокол</a>
+              <a onClick="{{ goThanks }}" style="cursor:pointer;color:rgba(253,251,247,.72)">Подяки та грамоти</a>
+              <a onClick="{{ goInstitutions }}" style="cursor:pointer;color:rgba(253,251,247,.72)">Установи та бізнес</a>
+              <a onClick="{{ goHotels }}" style="cursor:pointer;color:rgba(253,251,247,.72)">Готелі та колиби</a>
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 16px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#A8825C">Матеріали</p>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;color:rgba(253,251,247,.72)">
+              <a onClick="{{ goBlog }}" style="cursor:pointer;color:rgba(253,251,247,.72)">Блог</a>
+              <a onClick="{{ goHome }}" style="cursor:pointer;color:rgba(253,251,247,.72)">Вітрина</a>
+              <span>Формати A4 / A3</span>
+            </div>
+          </div>
+          <div>
+            <p style="margin:0 0 16px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#A8825C">Контакти</p>
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:12.5px;color:rgba(253,251,247,.72)">
+              <a href="tel:+380000000000" style="color:rgba(253,251,247,.72)">+380 (00) 000-00-00</a>
+              <span>protokolart.com.ua</span>
+              <span>[адреса майстерні]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1440px;margin:0 auto;padding:20px clamp(20px,5vw,64px) calc(28px + env(safe-area-inset-bottom));border-top:1px solid rgba(253,251,247,.14);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(253,251,247,.42)">
+      <span>© ПроТокол Арт</span>
+      <span>Картини на дереві · прямий друк</span>
+    </div>
+  </footer>
+
+  <!-- ГЕОЛОКАЦІЯ -->
+  <sc-if value="{{ geoAsk }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:0;right:0;bottom:0;z-index:50;padding:0 clamp(12px,3vw,24px) calc(clamp(12px,3vw,24px) + env(safe-area-inset-bottom))">
+      <div style="max-width:760px;margin:0 auto;background:#FDFBF7;border:1px solid #E3DED5;padding:clamp(18px,3vw,26px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:center;box-shadow:0 10px 40px rgba(28,26,24,.1);animation:riseIn .4s ease both">
+        <p style="margin:0;font-size:12.5px;font-weight:300;line-height:1.75;color:#4A443E">Показати приклади робіт і терміни доставки для вашого регіону?</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
+          <button onClick="{{ geoDeny }}" style="background:none;border:0;color:#6E675F;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0 8px">Не зараз</button>
+          <button onClick="{{ geoAllow }}" style="background:none;border:1px solid #A8825C;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:15px 22px;cursor:pointer;min-height:44px">Дозволити</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ЛАЙТБОКС -->
+  <sc-if value="{{ lightOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:70;background:rgba(18,16,14,.94);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:rgba(253,251,247,.7);font-size:10px;letter-spacing:.2em;text-transform:uppercase">
+        <span>{{ lightLabel }}</span>
+        <button onClick="{{ lightClose }}" style="background:none;border:0;color:#FDFBF7;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0 4px">Закрити ✕</button>
+      </div>
+      <div style="flex:1;min-height:0;position:relative;margin:16px 0">
+        <image-slot id="{{ lightId }}" shape="rect" fit="contain" placeholder="Фото об'єкта"></image-slot>
+      </div>
+      <div style="display:flex;justify-content:center;gap:32px">
+        <button onClick="{{ lightPrev }}" style="background:none;border:0;color:#FDFBF7;font-size:20px;cursor:pointer;min-width:56px;min-height:52px">←</button>
+        <button onClick="{{ lightNext }}" style="background:none;border:0;color:#FDFBF7;font-size:20px;cursor:pointer;min-width:56px;min-height:52px">→</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- МОДАЛЬНА ФОРМА -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:80;background:rgba(28,26,24,.55);display:flex;align-items:flex-end;justify-content:center;padding:0">
+      <div style="width:100%;max-width:560px;background:#FDFBF7;border-top:1px solid #E3DED5;padding:clamp(24px,4vw,40px) clamp(20px,4vw,44px) calc(clamp(24px,4vw,40px) + env(safe-area-inset-bottom));max-height:92svh;overflow:auto;animation:riseIn .32s ease both;margin:auto 0 0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+          <div>
+            <span style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#A8825C">Запит</span>
+            <h3 style="margin:10px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.15">{{ modalTitle }}</h3>
+          </div>
+          <button onClick="{{ closeModal }}" style="background:none;border:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;min-height:44px;padding:0;flex:none">✕</button>
+        </div>
+
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:8px;margin-top:18px;border:1px solid #E3DED5;padding:8px 12px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#6E675F">
+              <span style="width:5px;height:5px;background:#A8825C;border-radius:50%"></span>Джерело: {{ modalSource }}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:26px;margin-top:30px">
+              <label style="display:block">
+                <span style="display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#6E675F;margin-bottom:10px">Ім'я</span>
+                <input type="text" placeholder="Як до вас звертатися" style="width:100%;border:0;border-bottom:1px solid #D7D0C4;background:transparent;padding:10px 0;font-family:'Montserrat',sans-serif;font-size:15px;color:#1A1A1A;outline:none;min-height:44px" />
+              </label>
+              <label style="display:block">
+                <span style="display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#6E675F;margin-bottom:10px">Телефон або email</span>
+                <input type="text" placeholder="+380 · або пошта" style="width:100%;border:0;border-bottom:1px solid #D7D0C4;background:transparent;padding:10px 0;font-family:'Montserrat',sans-serif;font-size:15px;color:#1A1A1A;outline:none;min-height:44px" />
+              </label>
+              <label style="display:block">
+                <span style="display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#6E675F;margin-bottom:10px">Коментар — за бажанням</span>
+                <textarea rows="2" placeholder="Формат, тираж, дата події" style="width:100%;border:0;border-bottom:1px solid #D7D0C4;background:transparent;padding:10px 0;font-family:'Montserrat',sans-serif;font-size:15px;color:#1A1A1A;outline:none;resize:none"></textarea>
+              </label>
+            </div>
+            <button onClick="{{ submit }}" style="width:100%;margin-top:32px;background:#1C1A18;border:1px solid #1C1A18;color:#FDFBF7;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:20px;cursor:pointer;min-height:56px">Надіслати запит</button>
+            <p style="margin:16px 0 0;font-size:11px;font-weight:300;line-height:1.7;color:#8A8378">Відповідаємо у робочі години. Розрахунок готуємо під конкретний формат і тираж.</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:clamp(28px,5vw,48px) 0 8px;text-align:center">
+            <div style="width:62px;height:62px;border:1px solid #A8825C;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;color:#A8825C;font-size:19px">✓</div>
+            <p style="margin:24px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(21px,3vw,28px)">Запит надіслано</p>
+            <p style="margin:12px auto 0;max-width:340px;font-size:13px;font-weight:300;line-height:1.85;color:#6E675F">Ми зв'яжемось із вами та надішлемо розрахунок. Джерело запиту: {{ modalSource }}.</p>
+            <button onClick="{{ closeModal }}" style="margin-top:28px;background:none;border:1px solid #A8825C;color:#1A1A1A;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:18px 30px;cursor:pointer;min-height:52px">Закрити</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;compactNav&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Навігація&quot;}}">
+const PAGES = {
+  protocol: {
+    label: 'Офіційний протокол', source: 'протокол / громада',
+    title: 'Офіційний протокол',
+    text: 'Нагородні та протокольні комплекти для громад, ОТГ і державних установ. Єдине оформлення для серії подій: формат A4 або A3, персональні підписи, однакова кромка і тон деревини в усьому тиражі.',
+    heroSlot: 'pa-p-hero', reviewSlot: 'pa-p-review',
+    geoText: 'Покажемо роботи, виконані для установ вашої області, та терміни доставки у ваш регіон.',
+    galleryTitle: 'Протокольні формати',
+    items: [
+      { id: 'pa-p-1', label: 'Нагородний комплект' },
+      { id: 'pa-p-2', label: 'Відзнака громади' },
+      { id: 'pa-p-3', label: 'Серія A4' },
+      { id: 'pa-p-4', label: 'Персональний підпис' }
+    ],
+    quote: '«Комплект виглядав доречно на офіційному врученні — стримано і без сувенірного відчуття.»',
+    author: 'Замовник · міська рада · [місце для підпису]'
+  },
+  thanks: {
+    label: 'Подяки та грамоти', source: 'подяки / грамоти',
+    title: 'Подяки та грамоти',
+    text: 'Подяки, грамоти та відзнаки з індивідуальним оформленням. Від однієї роботи до тиражу на подію — з єдиною сіткою тексту і місцем під підпис та печатку.',
+    heroSlot: 'pa-t-hero', reviewSlot: 'pa-t-review',
+    geoText: 'Підберемо приклади подяк, які ми виготовляли поблизу, і порахуємо терміни під вашу дату.',
+    galleryTitle: 'Подяки та відзнаки',
+    items: [
+      { id: 'pa-t-1', label: 'Подяка A4' },
+      { id: 'pa-t-2', label: 'Грамота A3' },
+      { id: 'pa-t-3', label: 'Відзнака до дати' },
+      { id: 'pa-t-4', label: 'Подарунковий варіант' }
+    ],
+    quote: '«Вручали подяки волонтерам — люди тримали їх у руках і питали, де таке роблять.»',
+    author: 'Замовник · громадська організація · [місце для підпису]'
+  },
+  institutions: {
+    label: 'Установи та бізнес', source: 'установи / бізнес',
+    title: 'Установи та бізнес',
+    text: 'Музеї, освіта, адміністративні установи, HoReCa та офіси. Серії робіт під інтер\u2019єр і айдентику: сюжет, формат і кількість підбираємо під приміщення.',
+    heroSlot: 'pa-i-hero', reviewSlot: 'pa-i-review',
+    geoText: 'Покажемо реалізовані проєкти в установах вашого регіону та умови для повторних серій.',
+    galleryTitle: 'Сегменти та проєкти',
+    items: [
+      { id: 'pa-i-1', label: 'Музеї' },
+      { id: 'pa-i-2', label: 'Освіта' },
+      { id: 'pa-i-3', label: 'Адмінустанови' },
+      { id: 'pa-i-4', label: 'HoReCa' },
+      { id: 'pa-i-5', label: 'Офіси' }
+    ],
+    quote: '«Серія на 18 робіт зібрала простір — стіни перестали бути просто стінами.»',
+    author: 'Замовник · освітній заклад · [місце для підпису]'
+  }
+};
+
+const FAQ = [
+  { q: 'Чим прямий друк відрізняється від наклейки?', a: 'Фарба входить у верхній шар деревини разом із її текстурою. Немає плівки, краю, який відшаровується, і глянцевого відблиску — видно натуральну структуру матеріалу.' },
+  { q: 'Які формати доступні?', a: 'A4 та A3. Ці формати тримають масштаб офіційного тексту і дозволяють збирати серії, де всі роботи виглядають як один комплект.' },
+  { q: 'Скільки часу займає виготовлення тиражу?', a: 'Залежить від кількості та підготовки макета. Орієнтир для серії до 25 робіт — 7–10 робочих днів; точні терміни даємо в розрахунку.' },
+  { q: 'Чи можна додати логотип або айдентику установи?', a: 'Так. Логотип, герб, підпис і печатку розміщуємо в межах єдиної сітки, щоб усі роботи серії читались однаково.' }
+];
+
+const POSTS = [
+  { id: 'pa-b-1', meta: 'Технологія · 12 серпня', title: 'Чому прямий друк по дереву тримає колір роками', lead: 'Що відбувається із зображенням у перші години після друку і чому підготовка поверхні важливіша за сам сюжет.' },
+  { id: 'pa-b-2', meta: 'Протокол · 3 серпня', title: 'Як зібрати нагородний комплект для громади', lead: 'Сітка тексту, місце під підпис і печатку, послідовність вручення — практичний розбір.' },
+  { id: 'pa-b-3', meta: 'Матеріал · 21 липня', title: 'Дуб, ясен, вільха: як порода змінює тон роботи', lead: 'Одне зображення на трьох різних щитах виглядає як три різні роботи. Показуємо, чому.' },
+  { id: 'pa-b-4', meta: 'Інтер\u2019єр · 9 липня', title: 'Серія робіт для готельного номерного фонду', lead: 'Скільки робіт потрібно на поверх і як не перетворити серію на повторення.' },
+  { id: 'pa-b-5', meta: 'Майстерня · 28 червня', title: 'Шліфування у два проходи: що це дає', lead: 'Технічна нотатка про те, як вирівнюється прийом фарби на м\u2019яких і щільних ділянках волокна.' },
+  { id: 'pa-b-6', meta: 'Формати · 15 червня', title: 'A4 чи A3: як вибрати під подію', lead: 'Коротка логіка вибору формату залежно від кількості вручень і розміру приміщення.' }
+];
+
+const HOTELS = [
+  { id: 'pa-h-1', label: 'Колиба · Карпати' },
+  { id: 'pa-h-2', label: 'Готель · лобі' },
+  { id: 'pa-h-3', label: 'Номерний фонд' },
+  { id: 'pa-h-4', label: 'Ресторація' },
+  { id: 'pa-h-5', label: 'Рецепція' },
+  { id: 'pa-h-6', label: 'SPA-зона' }
+];
+
+class Component extends DCLogic {
+  state = { page: 'home', menu: false, modal: null, sent: false, geo: 'idle', faq: null, light: -1, w: typeof window !== 'undefined' ? window.innerWidth : 1440 };
+
+  componentDidMount() {
+    this._t = setTimeout(() => { if (this.state.geo === 'idle') this.setState({ geo: 'ask' }); }, 1600);
+    this._r = () => { if (window.innerWidth !== this.state.w) this.setState({ w: window.innerWidth }); };
+    window.addEventListener('resize', this._r);
+  }
+  componentWillUnmount() { clearTimeout(this._t); window.removeEventListener('resize', this._r); }
+
+  nav = (page) => {
+    this.setState({ page: page, menu: false, faq: null, light: -1 });
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
+  };
+  open = (source, title) => this.setState({ modal: { source: source, title: title }, sent: false, menu: false });
+
+  renderVals() {
+    const s = this.state;
+    const p = PAGES[s.page] || PAGES.protocol;
+    const city = s.geo === 'allow' ? 'Івано-Франківськ' : 'Україна';
+    return {
+      isHome: s.page === 'home',
+      isDirection: s.page === 'protocol' || s.page === 'thanks' || s.page === 'institutions',
+      isHotels: s.page === 'hotels',
+      isBlog: s.page === 'blog',
+      isPost: s.page === 'post',
+      p: p,
+      menu: s.menu,
+      menuLabel: s.menu ? 'Закрити' : 'Меню',
+      wideNav: (s.w < 1080 || this.props.compactNav) ? 'none' : 'flex',
+      inlineOnWide: (s.w < 1080 || this.props.compactNav) ? 'none' : 'inline-flex',
+      narrowOnly: (s.w < 1080 || this.props.compactNav) ? 'inline-flex' : 'none',
+      cityLabel: city,
+      geoHeadline: s.geo === 'allow' ? city + ' та область' : 'Регіон не визначено',
+      geoAsk: s.geo === 'ask',
+      geoAllow: () => this.setState({ geo: 'allow' }),
+      geoDeny: () => this.setState({ geo: 'deny' }),
+      toggleGeo: () => this.setState({ geo: s.geo === 'allow' ? 'ask' : 'ask' }),
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      goHome: () => this.nav('home'),
+      goProtocol: () => this.nav('protocol'),
+      goThanks: () => this.nav('thanks'),
+      goInstitutions: () => this.nav('institutions'),
+      goHotels: () => this.nav('hotels'),
+      goBlog: () => this.nav('blog'),
+      faqs: FAQ.map((f, i) => ({
+        q: f.q, a: f.a,
+        sign: s.faq === i ? '−' : '+',
+        display: s.faq === i ? 'block' : 'none',
+        toggle: () => this.setState({ faq: s.faq === i ? null : i })
+      })),
+      posts: POSTS.map((b) => ({ id: b.id, meta: b.meta, title: b.title, lead: b.lead, open: () => this.nav('post') })),
+      // while the lightbox owns the shared slot id, the grid tiles yield it to avoid duplicate DOM ids
+      gridShots: HOTELS.map((h, i) => ({ id: s.light >= 0 ? h.id + '-tile' : h.id, label: h.label, open: () => this.setState({ light: i }) })),
+      lightOpen: s.light >= 0,
+      lightId: s.light >= 0 ? HOTELS[s.light].id : 'pa-h-1',
+      lightLabel: s.light >= 0 ? HOTELS[s.light].label : '',
+      lightClose: () => this.setState({ light: -1 }),
+      lightPrev: () => this.setState({ light: (s.light + HOTELS.length - 1) % HOTELS.length }),
+      lightNext: () => this.setState({ light: (s.light + 1) % HOTELS.length }),
+      modalOpen: !!s.modal,
+      modalSource: s.modal ? s.modal.source : '',
+      modalTitle: s.modal ? s.modal.title : 'Замовити розрахунок',
+      notSent: !!s.modal && !s.sent,
+      sent: s.sent,
+      submit: () => this.setState({ sent: true }),
+      closeModal: () => this.setState({ modal: null, sent: false }),
+      openHeaderForm: () => this.open('шапка сайту', 'Замовити розрахунок'),
+      openMenuForm: () => this.open('меню', 'Замовити розрахунок'),
+      openHeroForm: () => this.open('головна', 'Замовити розрахунок'),
+      openFooterForm: () => this.open('футер', 'Замовити розрахунок'),
+      openBlogForm: () => this.open('блог', 'Замовити розрахунок'),
+      openHotelForm: () => this.open('готель / колиба', 'Брендування інтер\u2019єру'),
+      openPageForm: () => this.open(p.source, 'Замовити розрахунок')
+    };
+  }
+}
+
+</script>
+</body>
+</html>

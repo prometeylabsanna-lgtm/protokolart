@@ -1,0 +1,27 @@
+{% load i18n %}
+<aside class="geo-sheet" id="geo-sheet" hidden>
+  <div class="geo-sheet__inner">
+    <p class="geo-sheet__text">
+      {% trans "Показати приклади робіт і терміни доставки для вашого регіону?" %}
+    </p>
+    <div class="geo-sheet__actions">
+      <button type="button" class="btn btn--outline" data-geo-close>{% trans "Не зараз" %}</button>
+      <button type="button" class="btn btn--outline" data-geo-pick>{% trans "Обрати регіон" %}</button>
+    </div>
+  </div>
+</aside>
+
+<div class="geo-sheet" id="geo-picker" hidden>
+  <div class="geo-sheet__inner">
+    <p class="geo-sheet__text">{% trans "Оберіть регіон" %}</p>
+    <div class="geo-sheet__actions">
+      {% for region in geo_regions %}
+      <form method="post" action="{% url 'leads:geo_set' region.code %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="btn btn--outline">{{ region.name_uk }}</button>
+      </form>
+      {% endfor %}
+    </div>
+  </div>
+</div>

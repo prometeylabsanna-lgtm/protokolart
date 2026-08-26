@@ -1,0 +1,56 @@
+{% extends "admin/base_site.html" %}
+{% load static i18n %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/admin/site_content.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="site-content-editor">
+  <div class="site-content-editor__head">
+    <div>
+      <p class="site-content-editor__crumb">Вміст сторінок / {{ section.page }}</p>
+      <h1 class="site-content-editor__title">{{ title }}</h1>
+      {% if section.description %}
+      <p class="site-content-editor__desc">{{ section.description }}</p>
+      {% endif %}
+    </div>
+    <a class="site-content-editor__preview" href="{{ preview_url }}" target="_blank" rel="noopener">Переглянути на сайті ↗</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" class="site-content-editor__form">
+    {% csrf_token %}
+
+    {% if 'section_visible' in form.fields %}
+    <fieldset class="site-content-editor__fieldset">
+      <legend class="site-content-editor__legend">Видимість</legend>
+      <div class="site-content-editor__field site-content-editor__field--checkbox">
+        <label for="{{ form.section_visible.id_for_label }}">{{ form.section_visible }} {{ form.section_visible.label }}</label>
+        {{ form.section_visible.errors }}
+      </div>
+    </fieldset>
+    {% endif %}
+
+    {% for group in grouped_bound_fields %}
+    <fieldset class="site-content-editor__fieldset">
+      <legend class="site-content-editor__legend">{{ group.title }}</legend>
+      {% for item in group.fields %}
+      <div class="site-content-editor__field">
+        <label class="site-content-editor__label" for="{{ item.field.id_for_label }}">{{ item.field.label }}</label>
+        {{ item.field.errors }}
+        {{ item.field }}
+        {% if item.preview %}
+        <img class="site-content-editor__preview-img" src="{{ item.preview }}" alt="">
+        {% endif %}
+      </div>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+
+    <div class="site-content-editor__actions">
+      <button type="submit" class="site-content-editor__submit">Зберегти</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

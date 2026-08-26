@@ -1,0 +1,354 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(35rem, 92svh, 56.25rem);
+  overflow: hidden;
+  background: var(--color-hero-bg);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 16, 0.42) 0%,
+    rgba(20, 18, 16, 0.18) 38%,
+    rgba(20, 18, 16, 0.72) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: inherit;
+  padding: clamp(1.75rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.hero__eyebrow {
+  font-size: var(--text-label);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero__title {
+  margin: 0.875rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-h1);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+}
+
+.hero__text {
+  margin: clamp(1rem, 2.4vh, 1.625rem) 0 0;
+  max-width: 35rem;
+  font-size: var(--text-lead);
+  line-height: 1.7;
+  color: rgba(253, 251, 247, 0.86);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.directions-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.direction-card {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.direction-card:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.direction-card__number {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-accent);
+  font-size: 0.9375rem;
+}
+
+.direction-card__title {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--text-h3);
+  line-height: 1.1;
+}
+
+.direction-card__text {
+  margin: 0.875rem 0 0;
+  max-width: 27.5rem;
+  font-size: var(--text-body);
+  line-height: 1.85;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 768px) {
+  .direction-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .direction-card--reverse .direction-card__content {
+    order: -1;
+  }
+}
+
+.review-block {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.review-block__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.55;
+}
+
+.review-block__author {
+  margin: 1rem 0 0;
+  font-size: var(--text-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 768px) {
+  .review-block {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.faq-list {
+  border-top: 1px solid var(--color-line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq-item__button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 3.5rem;
+  padding: 1.375rem 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: var(--text-body);
+}
+
+.faq-item__sign {
+  flex: none;
+  color: var(--color-accent);
+  font-size: 1.125rem;
+}
+
+.faq-item__answer {
+  margin: 0;
+  padding: 0 0 1.625rem;
+  max-width: 41rem;
+  font-size: var(--text-body);
+  line-height: 1.9;
+  color: var(--color-ink-muted);
+}
+
+.faq-item__answer[hidden] {
+  display: none;
+}
+
+.geo-panel {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.geo-panel__headline {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3125rem, 1rem + 1vw, 1.875rem);
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .geo-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.lead-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(28, 26, 24, 0.55);
+}
+
+.lead-modal.is-open {
+  display: flex;
+}
+
+.lead-modal__sheet {
+  width: 100%;
+  max-width: 35rem;
+  max-height: 92svh;
+  overflow: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) calc(clamp(1.5rem, 4vw, 2.5rem) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line);
+  animation: pa-rise-in 0.32s ease both;
+}
+
+@media (min-width: 768px) {
+  .lead-modal {
+    align-items: center;
+    padding: var(--space-4);
+  }
+
+  .lead-modal__sheet {
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-modal);
+  }
+}
+
+.lead-form__field + .lead-form__field {
+  margin-top: 1.625rem;
+}
+
+.lead-form__label {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 0.59375rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.lead-form__input,
+.lead-form__textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-input);
+  background: transparent;
+  padding: 0.625rem 0;
+  font-size: 0.9375rem;
+  min-height: 2.75rem;
+}
+
+.lead-form__textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.geo-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 0 clamp(0.75rem, 3vw, 1.5rem) calc(clamp(0.75rem, 3vw, 1.5rem) + env(safe-area-inset-bottom));
+}
+
+.geo-sheet__inner {
+  max-width: 47.5rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.125rem;
+  align-items: center;
+  padding: clamp(1.125rem, 3vw, 1.625rem);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-modal);
+}
+
+.geo-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  justify-content: flex-end;
+}
+
+.lead-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.lead-modal__title {
+  margin-top: 0.625rem;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+}
+
+.lead-modal__submit {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.lead-modal__note {
+  margin: 1rem 0 0;
+  font-size: 0.6875rem;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+}
+
+.page-hero-media {
+  margin-top: 2rem;
+  min-height: clamp(17.5rem, 52vh, 38.75rem);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14.375rem, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.work-card__label {
+  text-align: center;
+  margin-top: 1rem;
+}

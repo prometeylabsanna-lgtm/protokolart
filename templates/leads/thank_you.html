@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block content %}
+<section class="section">
+  <div class="container container--sm thank-you">
+    <div class="thank-you__icon" aria-hidden="true">✓</div>
+    <h1 class="section__title">{% trans "Запит надіслано" %}</h1>
+    <p class="section__lead">{% trans "Ми зв'яжемось із вами та надішлемо розрахунок." %}</p>
+    <a class="btn btn--outline" href="{% url 'core:home' %}">{% trans "На головну" %}</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'lead_submit_success' });
+  {% if site_settings.meta_pixel_id %}
+  if (typeof fbq === 'function') {
+    fbq('track', 'Lead');
+  }
+  {% endif %}
+</script>
+{% endblock %}

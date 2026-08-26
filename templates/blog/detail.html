@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static i18n pa_content %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
+
+{% block title %}{{ post|localized:"title" }}{% endblock %}
+{% block meta_description %}{{ post|localized:"meta_description" }}{% endblock %}
+
+{% block content %}
+<article class="section">
+  <div class="container container--md">
+    {% include "partials/breadcrumbs.html" with parent_url=breadcrumb_blog parent_label=breadcrumb_blog_label current_label=breadcrumb_current %}
+    <span class="section__eyebrow">{{ post|localized:"category_label" }}{% if post.published_at %} · {{ post.published_at|date:"j E Y" }}{% endif %}</span>
+    <h1 class="section__title">{{ post|localized:"title" }}</h1>
+    <p class="blog-article__intro">{{ post|localized:"lead" }}</p>
+  </div>
+  <div class="media-frame page-hero-media">
+    {% if post.cover %}
+    <img class="media-frame__img" src="{{ post.cover.url }}" alt="{{ post|localized:'cover_alt' }}">
+    {% else %}
+    <div class="media-frame__placeholder">{% trans "Обкладинка статті" %}</div>
+    {% endif %}
+  </div>
+  <div class="container container--sm blog-article__body">
+    {{ post|localized:"body"|linebreaks }}
+    <button type="button" class="btn btn--outline" data-lead-open data-lead-source="blog">{% trans "Замовити розрахунок" %}</button>
+  </div>
+</article>
+
+<div class="blog-floating-cta">
+  <button type="button" class="btn btn--primary-dark" data-lead-open data-lead-source="blog">{% trans "Замовити розрахунок" %}</button>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'view_blog_article', article_slug: '{{ post.get_slug }}' });
+</script>
+{% endblock %}

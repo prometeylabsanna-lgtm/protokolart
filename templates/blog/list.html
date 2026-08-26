@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static i18n pa_content %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% include "partials/breadcrumbs.html" with parent_url=breadcrumb_home parent_label=breadcrumb_home_label current_label=page_title %}
+    <h1 class="section__title">{{ page_title }}</h1>
+    <div class="blog-grid">
+      {% for post in posts %}
+      <a class="blog-card" href="{{ post.get_absolute_url }}">
+        <div class="media-frame media-frame--4-3">
+          {% if post.cover %}
+          <img class="media-frame__img" src="{{ post.cover.url }}" alt="{{ post|localized:'cover_alt' }}">
+          {% else %}
+          <div class="media-frame__placeholder">{{ post|localized:"title" }}</div>
+          {% endif %}
+        </div>
+        <span class="blog-card__meta">{{ post|localized:"category_label" }}{% if post.published_at %} · {{ post.published_at|date:"j E" }}{% endif %}</span>
+        <h2 class="blog-card__title">{{ post|localized:"title" }}</h2>
+        <p class="section__lead">{{ post|localized:"lead" }}</p>
+        <span class="link-arrow">{% trans "Читати" %} ↗</span>
+      </a>
+      {% empty %}
+      <p class="section__lead">{% trans "Статті зʼявляться незабаром." %}</p>
+      {% endfor %}
+    </div>
+    {% if page_obj.has_next %}
+    <div class="pagination-center">
+      <a class="btn btn--outline" href="?page={{ page_obj.next_page_number }}">{% trans "Ще" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

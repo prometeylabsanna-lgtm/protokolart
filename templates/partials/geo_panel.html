@@ -1,0 +1,15 @@
+{% load i18n %}
+<section class="geo-panel{% if compact %} geo-panel--compact{% endif %}">
+  <div>
+    <span class="section__eyebrow">{% trans "Ваш регіон" %}</span>
+    <p class="geo-panel__headline">{{ geo_headline }}</p>
+  </div>
+  <div>
+    {% if geo_body %}
+    <p class="section__lead">{{ geo_body }}</p>
+    {% elif extra_text %}
+    <p class="section__lead">{{ extra_text }}</p>
+    {% endif %}
+    <button type="button" class="link-arrow" data-geo-open>{% trans "Змінити регіон" %} ↗</button>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+{% load i18n %}
+<nav class="breadcrumbs" aria-label="breadcrumb">
+  {% if parent_url and parent_label %}
+  <a href="{{ parent_url }}">{{ parent_label }}</a>
+  <span class="breadcrumbs__sep">/</span>
+  {% endif %}
+  <span>{{ current_label }}</span>
+</nav>

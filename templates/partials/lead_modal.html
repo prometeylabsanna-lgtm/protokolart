@@ -1,0 +1,40 @@
+{% load i18n %}
+<div class="lead-modal" id="lead-modal" hidden aria-hidden="true">
+  <div class="lead-modal__sheet" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <div class="lead-modal__head">
+      <div>
+        <span class="section__eyebrow">{% trans "Запит" %}</span>
+        <h3 class="section__title lead-modal__title" id="lead-modal-title">
+          {% trans "Замовити розрахунок" %}
+        </h3>
+      </div>
+      <button type="button" class="mobile-menu__close" data-lead-close aria-label="{% trans 'Закрити' %}">✕</button>
+    </div>
+
+    <form class="lead-form" method="post" action="{% url 'leads:create' %}" data-lead-form>
+      {% csrf_token %}
+      <input type="hidden" name="source" value="{{ lead_source|default:'home' }}" data-lead-source-input>
+      <input type="hidden" name="source_detail" value="{{ lead_source_detail|default:'' }}">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+      <div class="lead-form__field">
+        <label class="lead-form__label" for="lead-name">{% trans "Ім'я" %}</label>
+        <input class="lead-form__input" id="lead-name" name="name" type="text" required autocomplete="name">
+      </div>
+      <div class="lead-form__field">
+        <label class="lead-form__label" for="lead-contact">{% trans "Телефон або email" %}</label>
+        <input class="lead-form__input" id="lead-contact" name="contact" type="text" required autocomplete="tel">
+      </div>
+      <div class="lead-form__field">
+        <label class="lead-form__label" for="lead-comment">{% trans "Коментар — за бажанням" %}</label>
+        <textarea class="lead-form__textarea" id="lead-comment" name="comment" rows="2"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary-dark lead-modal__submit">
+        {% trans "Надіслати запит" %}
+      </button>
+      <p class="lead-modal__note">
+        {% trans "Відповідаємо у робочі години. Розрахунок готуємо під конкретний формат і тираж." %}
+      </p>
+    </form>
+  </div>
+</div>
