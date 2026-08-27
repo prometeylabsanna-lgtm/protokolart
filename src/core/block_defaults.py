@@ -35,6 +35,7 @@ BLOCK_META: dict[tuple[str, str], dict] = {
     ('hotels', 'hero_title'): {'block_type': SiteBlock.BlockType.TEXT, 'label': 'Заголовок'},
     ('hotels', 'hero_lead'): {'block_type': SiteBlock.BlockType.TEXT, 'label': 'Підзаголовок', 'multiline': True},
     ('hotels', 'hero_image'): {'block_type': SiteBlock.BlockType.IMAGE, 'label': 'Hero зображення'},
+    ('hotels', 'gallery_title'): {'block_type': SiteBlock.BlockType.TEXT, 'label': 'Заголовок галереї'},
     ('hotels', 'geo_text'): {'block_type': SiteBlock.BlockType.TEXT, 'label': 'Гео-текст', 'multiline': True},
     ('global', 'footer_image'): {'block_type': SiteBlock.BlockType.IMAGE, 'label': 'Фото майстерні (футер)'},
 }
@@ -110,18 +111,19 @@ DEFAULT_TEXT: dict[tuple[str, str], dict[str, str]] = {
         'uk': 'Подяки, грамоти та відзнаки з індивідуальним оформленням.',
         'en': 'Custom thanks and awards for events.',
     },
-    ('thanks', 'gallery_title'): {'uk': 'Подяки та відзнаки', 'en': 'Thanks and awards'},
+    ('thanks', 'gallery_title'): {'uk': 'Приклади робіт', 'en': 'Work examples'},
     ('institutions', 'hero_title'): {'uk': 'Установи та бізнес', 'en': 'Institutions and business'},
     ('institutions', 'hero_lead'): {
         'uk': 'Музеї, освіта, адміністративні установи, HoReCa та офіси.',
         'en': 'Interior series for public and business spaces.',
     },
-    ('institutions', 'gallery_title'): {'uk': 'Сегменти та проєкти', 'en': 'Segments and projects'},
+    ('institutions', 'gallery_title'): {'uk': 'Приклади робіт', 'en': 'Work examples'},
     ('hotels', 'hero_title'): {'uk': 'Для готелів та колиб', 'en': 'For hotels and lodges'},
     ('hotels', 'hero_lead'): {
         'uk': 'Серійне оформлення номерів, ресторацій і зон рецепції. Оптові умови.',
         'en': 'Serial room branding packages and wholesale terms.',
     },
+    ('hotels', 'gallery_title'): {'uk': 'Приклади робіт', 'en': 'Work examples'},
     ('hotels', 'geo_text'): {
         'uk': 'Покажемо обʼєкти поблизу та розрахуємо логістику до вашої локації.',
         'en': 'We show nearby projects and estimate delivery logistics.',

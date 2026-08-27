@@ -122,7 +122,7 @@ CONTENT_SECTIONS: tuple[ContentSection, ...] = (
         sidebar_icon='hotel',
         preview_url='/hotels/',
         admin_model_name='hotelsherosettings',
-        blocks=('hero_title', 'hero_lead', 'hero_image', 'geo_text'),
+        blocks=('hero_title', 'hero_lead', 'hero_image', 'gallery_title', 'geo_text'),
     ),
 )
 

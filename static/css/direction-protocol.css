@@ -7,7 +7,7 @@
   inset-inline: 0;
   top: 0;
   z-index: 2;
-  padding-top: clamp(0.875rem, 2vw, 1.25rem);
+  padding-top: clamp(0.75rem, 1.8vw, 1rem);
   pointer-events: none;
 }
 
@@ -33,8 +33,13 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  min-height: clamp(16rem, 38svh, 21rem);
+  align-items: stretch;
+  height: clamp(17.5rem, 42vh, 22rem);
+  height: clamp(17.5rem, 42svh, 22rem);
+  min-height: clamp(17.5rem, 42vh, 22rem);
+  min-height: clamp(17.5rem, 42svh, 22rem);
+  max-height: clamp(17.5rem, 42vh, 22rem);
+  max-height: clamp(17.5rem, 42svh, 22rem);
   overflow: hidden;
   background: var(--color-footer);
 }
@@ -44,6 +49,14 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
+}
+
+.protocol-hero__placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg, rgba(90, 74, 58, 0.35), transparent 55%),
+    linear-gradient(180deg, #3a342e 0%, #2a2622 100%);
 }
 
 .protocol-hero__overlay {
@@ -64,36 +77,41 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(0.625rem, 1.5vw, 0.875rem);
-  width: min(100%, 42rem);
-  padding: clamp(2.75rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 3vw, 1.75rem);
+  align-self: stretch;
+  gap: 0.5rem;
+  width: min(100%, 40rem);
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 2.75rem clamp(1.25rem, 4vw, 2rem) 1.375rem;
   color: var(--color-white);
 }
 
 .protocol-hero__title {
   margin: 0;
-  max-width: 16ch;
+  max-width: 18ch;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem);
-  line-height: 1.15;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  line-height: 1.2;
   color: var(--color-white);
 }
 
 .protocol-hero__lead {
   margin: 0;
-  max-width: 34ch;
-  font-size: clamp(0.8125rem, 0.78rem + 0.2vw, 0.9375rem);
-  line-height: 1.75;
+  max-width: 36ch;
+  font-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+  line-height: 1.45;
   color: rgba(253, 251, 247, 0.78);
 }
 
 .protocol-hero__btn {
   align-self: flex-start;
-  min-height: 2.875rem;
-  margin-top: clamp(0.25rem, 1vw, 0.625rem);
-  padding: 0.75rem 1.375rem;
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  margin-top: 0.375rem;
+  padding: 0.625rem 1.25rem;
   border: 0;
   background: var(--color-white);
   color: var(--color-ink);
@@ -128,6 +146,19 @@
   -webkit-object-fit: cover;
   object-fit: cover;
   object-position: center center;
+}
+
+.protocol-hero--thanks .protocol-hero__img {
+  height: 100%;
+  -webkit-transform: none;
+  transform: none;
+  object-position: center 20%;
+}
+
+@media (min-width: 768px) {
+  .protocol-hero--thanks .protocol-hero__img {
+    object-position: center 18%;
+  }
 }
 
 .protocol-gallery {
@@ -220,16 +251,34 @@
 
 @media (min-width: 768px) {
   .protocol-hero {
-    min-height: clamp(17rem, 30svh, 22.5rem);
+    height: clamp(18.5rem, 32vh, 23rem);
+    height: clamp(18.5rem, 32svh, 23rem);
+    min-height: clamp(18.5rem, 32vh, 23rem);
+    min-height: clamp(18.5rem, 32svh, 23rem);
+    max-height: clamp(18.5rem, 32vh, 23rem);
+    max-height: clamp(18.5rem, 32svh, 23rem);
   }
 
   .protocol-hero__content {
-    padding: clamp(3rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.25rem);
+    gap: 0.625rem;
+    padding: 3.25rem clamp(2rem, 4vw, 3rem) 1.625rem;
   }
 
   .protocol-hero__title {
-    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
-    max-width: 14ch;
+    font-size: clamp(1.4375rem, 1.15rem + 0.75vw, 1.8125rem);
+    max-width: 16ch;
+    line-height: 1.18;
+  }
+
+  .protocol-hero__lead {
+    font-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+    line-height: 1.5;
+  }
+
+  .protocol-hero__btn {
+    min-height: 2.5rem;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.3rem;
   }
 
   .works-carousel__item {
@@ -270,13 +319,31 @@
   }
 
   .protocol-hero__content {
-    padding-top: clamp(2.5rem, 7vw, 3rem);
+    justify-content: center;
     width: 100%;
+    padding-top: 2.875rem;
+    padding-bottom: 1.25rem;
+    gap: 0.4375rem;
+  }
+
+  .protocol-hero__title {
+    font-size: clamp(1.125rem, 0.98rem + 1vw, 1.375rem);
+    max-width: 18ch;
+    line-height: 1.22;
+  }
+
+  .protocol-hero__lead {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    max-width: 34ch;
   }
 
   .protocol-hero__btn {
     width: 100%;
     max-width: 100%;
+    min-height: 2.375rem;
+    margin-top: 0.4375rem;
+    padding: 0.625rem 1rem;
     text-align: center;
   }
 

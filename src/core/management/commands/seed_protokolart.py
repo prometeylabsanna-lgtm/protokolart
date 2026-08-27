@@ -20,6 +20,7 @@ class Command(BaseCommand):
         self._seed_reviews()
         self._seed_hotels()
         self._seed_blog()
+        self._seed_gallery_titles()
         self.stdout.write(self.style.SUCCESS('seed_protokolart: done'))
 
     def _seed_settings(self):
@@ -71,7 +72,7 @@ class Command(BaseCommand):
     def _seed_works(self):
         default_region = Region.objects.filter(code='default').first()
         for direction, items in WORKS.items():
-            if direction == DirectionSlug.PROTOCOL:
+            if direction in (DirectionSlug.PROTOCOL, DirectionSlug.THANKS):
                 continue
             for idx, label in enumerate(items, start=1):
                 WorkItem.objects.update_or_create(
@@ -81,6 +82,7 @@ class Command(BaseCommand):
                     defaults={'sort_order': idx},
                 )
         self._seed_protocol_works()
+        self._seed_thanks_works()
 
     def _seed_protocol_works(self):
         WorkItem.objects.filter(direction=DirectionSlug.PROTOCOL, region__isnull=True).delete()
@@ -96,6 +98,25 @@ class Command(BaseCommand):
                         'static_image': static_image,
                     },
                 )
+
+    def _seed_thanks_works(self):
+        default_region = Region.objects.filter(code='default').first()
+        WorkItem.objects.filter(direction=DirectionSlug.THANKS).delete()
+        for idx, (label, static_image) in enumerate(THANKS_WORKS, start=1):
+            WorkItem.objects.create(
+                direction=DirectionSlug.THANKS,
+                region=default_region,
+                label_uk=label,
+                static_image=static_image,
+                sort_order=idx,
+            )
+
+    def _seed_gallery_titles(self):
+        for page in ('protocol', 'thanks', 'institutions', 'hotels'):
+            block = ensure_block(page, 'gallery_title')
+            block.text_uk = 'Приклади робіт'
+            block.text_en = 'Work examples'
+            block.save(update_fields=['text_uk', 'text_en'])
 
     def _seed_reviews(self):
         for item in REVIEWS:
@@ -185,9 +206,21 @@ FAQS = [
 
 WORKS = {
     DirectionSlug.PROTOCOL: [],
-    DirectionSlug.THANKS: ['Подяка A4', 'Грамота A3', 'Відзнака до дати', 'Подарунковий варіант'],
+    DirectionSlug.THANKS: [],
     DirectionSlug.INSTITUTIONS: ['Музеї', 'Освіта', 'Адмінустанови', 'HoReCa', 'Офіси'],
+    DirectionSlug.HOTELS: [
+        'Колиба · Карпати',
+        'Готель · лобі',
+        'Номерний фонд',
+        'Ресторація',
+        'Рецепція',
+    ],
 }
+
+THANKS_WORKS = [
+    ('Галич 1125 років', 'images/thanks-works/work-1.jpg'),
+    ('Галич · міська рада', 'images/thanks-works/work-2.jpg'),
+]
 
 PROTOCOL_WORK_LABELS = [
     'Нагородний комплект',
@@ -295,13 +328,54 @@ REVIEWS = [
     },
     {
         'direction': DirectionSlug.THANKS,
+        'title_uk': 'Подяки для вручення',
+        'title_en': 'Thanks for ceremonies',
+        'description_uk': (
+            'Зробили іменні подяки та грамоти під подію — єдиний стиль серії, '
+            'прямий друк на дереві, упаковка до дня вручення.'
+        ),
+        'description_en': (
+            'We made named thanks and diplomas for the event — one series style, '
+            'direct print on wood, packed before the ceremony day.'
+        ),
         'quote_uk': '«Люди тримали роботи в руках і питали, де таке роблять.»',
+        'quote_en': '«People held the pieces and asked where such work is made.»',
         'author_uk': 'Замовник · громадська організація',
+        'author_en': 'Client · NGO',
     },
     {
         'direction': DirectionSlug.INSTITUTIONS,
+        'title_uk': 'Серія для установи',
+        'title_en': 'Series for an institution',
+        'description_uk': (
+            'Підготували серію робіт для простору установи — узгодили сюжети, '
+            'формати A4/A3 та розміщення на стінах.'
+        ),
+        'description_en': (
+            'We prepared a series for an institutional space — aligned subjects, '
+            'A4/A3 formats and wall placement.'
+        ),
         'quote_uk': '«Серія на 18 робіт зібрала простір — стіни перестали бути просто стінами.»',
+        'quote_en': '«A series of 18 pieces gathered the space — walls stopped being just walls.»',
         'author_uk': 'Замовник · освітній заклад',
+        'author_en': 'Client · education venue',
+    },
+    {
+        'direction': DirectionSlug.HOTELS,
+        'title_uk': 'Оформлення готельного простору',
+        'title_en': 'Hotel interior series',
+        'description_uk': (
+            'Зібрали серію для номерного фонду та зон рецепції — єдина стилістика, '
+            'оптові умови та поетапна доставка на обʼєкт.'
+        ),
+        'description_en': (
+            'We built a series for guest rooms and reception zones — one visual style, '
+            'wholesale terms and staged delivery to the venue.'
+        ),
+        'quote_uk': '«Серія виглядає цілісно в номерах і в лобі — гості помічають одразу.»',
+        'quote_en': '«The series feels consistent in rooms and lobby — guests notice it right away.»',
+        'author_uk': 'Замовник · готельно-ресторанний бізнес',
+        'author_en': 'Client · hospitality',
     },
 ]
 
