@@ -41,6 +41,33 @@
     document.body.style.overflow = '';
   }
 
+  function closeNavDropdown() {
+    const panel = document.getElementById('header-services-menu');
+    const toggle = document.querySelector('[data-nav-dropdown-toggle]');
+    if (!panel || !toggle) return;
+    panel.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleNavDropdown() {
+    const panel = document.getElementById('header-services-menu');
+    const toggle = document.querySelector('[data-nav-dropdown-toggle]');
+    if (!panel || !toggle) return;
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    panel.hidden = expanded;
+    toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+  }
+
+  document.querySelector('[data-nav-dropdown-toggle]')?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleNavDropdown();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (!event.target.closest('[data-nav-dropdown]')) closeNavDropdown();
+  });
+
   menuToggle?.addEventListener('click', openMenu);
   menuClose?.addEventListener('click', closeMenu);
 
@@ -96,6 +123,7 @@
       closeMenu();
       closeLeadModal();
       closeGeoSheet();
+      closeNavDropdown();
     }
   });
 })();

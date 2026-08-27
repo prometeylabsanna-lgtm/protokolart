@@ -1,6 +1,8 @@
 from django import template
+from django.utils.html import escape
+from django.utils.safestring import mark_safe
 
-from src.core.block_utils import block_alt, block_image, block_text, block_url, get_block
+from src.core.block_utils import block_alt, block_image, block_text, block_url
 from src.core.i18n_utils import localized_field
 
 register = template.Library()
@@ -54,3 +56,23 @@ def localized(obj, field_base: str) -> str:
     if obj is None:
         return ''
     return localized_field(obj, field_base)
+
+
+@register.filter(is_safe=True)
+def accent_second_word(value) -> str:
+    """Accent 2nd word if exactly 2 words; otherwise accent the last word."""
+    text = str(value or '').strip()
+    if not text:
+        return ''
+    parts = text.split()
+    if len(parts) < 2:
+        return escape(text)
+    accent_idx = 1 if len(parts) == 2 else len(parts) - 1
+    out = []
+    for i, part in enumerate(parts):
+        safe = escape(part)
+        if i == accent_idx:
+            out.append(f'<span class="text-accent">{safe}</span>')
+        else:
+            out.append(safe)
+    return mark_safe(' '.join(out))

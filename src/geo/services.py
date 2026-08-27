@@ -1,6 +1,7 @@
 from django.conf import settings
 
-from src.geo.models import Region
+from src.core.i18n_utils import localized_field
+from src.geo.models import GeoContext, Region
 
 
 def get_active_region(request):
@@ -20,3 +21,16 @@ def set_region_cookie(response, region_code: str):
         httponly=False,
     )
     return response
+
+
+def breadcrumb_label_for_page(request, page_key: str, fallback: str = '') -> str:
+    region = get_active_region(request)
+    if not region:
+        return fallback
+    context_obj = GeoContext.objects.filter(region=region, page_key=page_key).first()
+    if not context_obj:
+        return fallback
+    headline = localized_field(context_obj, 'headline')
+    if not headline:
+        return fallback
+    return headline.split(' — ', 1)[0].strip() or fallback

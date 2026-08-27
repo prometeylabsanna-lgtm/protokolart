@@ -1,0 +1,18 @@
+{% load i18n pa_content %}
+<div class="site-header__lang{% if extra_class %} {{ extra_class }}{% endif %}" data-qa="lang-switch">
+  {% get_current_language as CURRENT_LANG %}
+  <form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{% switch_language_url 'uk' %}">
+    <button type="submit" name="language" value="uk" class="site-header__lang-link{% if CURRENT_LANG == 'uk' %} is-active{% endif %}">
+      Укр
+    </button>
+  </form>
+  <form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{% switch_language_url 'en' %}">
+    <button type="submit" name="language" value="en" class="site-header__lang-link{% if CURRENT_LANG == 'en' %} is-active{% endif %}">
+      Eng
+    </button>
+  </form>
+</div>

@@ -69,23 +69,71 @@ class Command(BaseCommand):
             FAQItem.objects.get_or_create(question_uk=q, defaults={'answer_uk': a, 'sort_order': idx})
 
     def _seed_works(self):
+        default_region = Region.objects.filter(code='default').first()
         for direction, items in WORKS.items():
+            if direction == DirectionSlug.PROTOCOL:
+                continue
             for idx, label in enumerate(items, start=1):
-                WorkItem.objects.get_or_create(
+                WorkItem.objects.update_or_create(
                     direction=direction,
+                    region=default_region,
                     label_uk=label,
                     defaults={'sort_order': idx},
+                )
+        self._seed_protocol_works()
+
+    def _seed_protocol_works(self):
+        WorkItem.objects.filter(direction=DirectionSlug.PROTOCOL, region__isnull=True).delete()
+        for region_code, items in REGION_PROTOCOL_WORKS.items():
+            region = Region.objects.get(code=region_code)
+            for idx, (label, static_image) in enumerate(items, start=1):
+                WorkItem.objects.update_or_create(
+                    direction=DirectionSlug.PROTOCOL,
+                    region=region,
+                    sort_order=idx,
+                    defaults={
+                        'label_uk': label,
+                        'static_image': static_image,
+                    },
                 )
 
     def _seed_reviews(self):
         for item in REVIEWS:
-            ReviewCard.objects.get_or_create(
+            if item['direction'] == DirectionSlug.PROTOCOL:
+                continue
+            ReviewCard.objects.update_or_create(
                 direction=item['direction'],
+                region=None,
                 author_uk=item['author_uk'],
                 defaults={
                     'title_uk': item.get('title_uk', ''),
+                    'title_en': item.get('title_en', ''),
                     'description_uk': item.get('description_uk', ''),
+                    'description_en': item.get('description_en', ''),
                     'quote_uk': item['quote_uk'],
+                    'quote_en': item.get('quote_en', ''),
+                    'sort_order': item.get('sort_order', 0),
+                },
+            )
+        self._seed_protocol_reviews()
+
+    def _seed_protocol_reviews(self):
+        ReviewCard.objects.filter(direction=DirectionSlug.PROTOCOL, region__isnull=True).delete()
+        for region_code, item in REGION_PROTOCOL_REVIEWS.items():
+            region = Region.objects.get(code=region_code)
+            ReviewCard.objects.update_or_create(
+                direction=DirectionSlug.PROTOCOL,
+                region=region,
+                defaults={
+                    'title_uk': item.get('title_uk', ''),
+                    'title_en': item.get('title_en', ''),
+                    'description_uk': item.get('description_uk', ''),
+                    'description_en': item.get('description_en', ''),
+                    'quote_uk': item['quote_uk'],
+                    'quote_en': item.get('quote_en', ''),
+                    'author_uk': item['author_uk'],
+                    'author_en': item.get('author_en', ''),
+                    'static_image': item.get('static_image', ''),
                     'sort_order': item.get('sort_order', 0),
                 },
             )
@@ -136,23 +184,114 @@ FAQS = [
 ]
 
 WORKS = {
-    DirectionSlug.PROTOCOL: ['Нагородний комплект', 'Відзнака громади', 'Серія A4', 'Персональний підпис'],
+    DirectionSlug.PROTOCOL: [],
     DirectionSlug.THANKS: ['Подяка A4', 'Грамота A3', 'Відзнака до дати', 'Подарунковий варіант'],
     DirectionSlug.INSTITUTIONS: ['Музеї', 'Освіта', 'Адмінустанови', 'HoReCa', 'Офіси'],
+}
+
+PROTOCOL_WORK_LABELS = [
+    'Нагородний комплект',
+    'Відзнака громади',
+    'Серія A4',
+    'Персональний підпис',
+    'Герб та символіка',
+]
+
+REGION_PROTOCOL_WORKS = {
+    'kyiv': [
+        ('Нагородний комплект', 'images/protocol-works/work-1.jpg'),
+        ('Відзнака громади', 'images/protocol-works/work-2.jpg'),
+        ('Серія A4', ''),
+        ('Персональний підпис', ''),
+        ('Герб та символіка', ''),
+    ],
+    'lviv': [(label, '') for label in PROTOCOL_WORK_LABELS],
+    'kharkiv': [(label, '') for label in PROTOCOL_WORK_LABELS],
+    'odesa': [(label, '') for label in PROTOCOL_WORK_LABELS],
+    'default': [(label, '') for label in PROTOCOL_WORK_LABELS],
+}
+
+REGION_PROTOCOL_REVIEWS = {
+    'kyiv': {
+        'description_uk': (
+            'Замовили повний нагородний комплект для офіційного вручення — від макета до упаковки. '
+            'Узгодили символіку, формати A4 та терміни доставки до дня засідання.'
+        ),
+        'description_en': (
+            'We ordered a full award set for an official ceremony — from layout to packaging. '
+            'We aligned symbols, A4 formats and delivery dates before the council meeting.'
+        ),
+        'quote_uk': (
+            '«Комплект виглядав доречно на офіційному врученні. Якість друку по дереву відчувалась '
+            'одразу — гості запитували, де таке роблять.»'
+        ),
+        'quote_en': (
+            '«The set looked appropriate at the official ceremony. The quality of direct print on wood '
+            'was obvious — guests asked where such work is made.»'
+        ),
+        'author_uk': 'Замовник · міська рада',
+        'author_en': 'Client · city council',
+        'static_image': 'images/protocol-review.jpg',
+    },
+    'lviv': {
+        'description_uk': (
+            'Підготували протокольну серію для установи Львівщини — узгодили герб, формат A4 '
+            'та упаковку під офіційне вручення.'
+        ),
+        'quote_uk': '«Роботи виглядали доречно на урочистому засіданні — формат і символіка збіглись із регламентом.»',
+        'author_uk': 'Замовник · міська рада',
+        'static_image': '',
+    },
+    'kharkiv': {
+        'description_uk': (
+            'Виготовили нагородний комплект для установи Харківщини — від макета до готових робіт '
+            'на дереві з прямим друком.'
+        ),
+        'quote_uk': '«Комплект прийняли без зауважень — якість друку і кромки на рівні очікувань.»',
+        'author_uk': 'Замовник · державна установа',
+        'static_image': '',
+    },
+    'odesa': {
+        'description_uk': (
+            'Зробили протокольну серію для установи Одеської області — підібрали формати, '
+            'тираж і терміни доставки до заходу.'
+        ),
+        'quote_uk': '«На врученні роботи виглядали акуратно і офіційно — саме те, що потрібно для протоколу.»',
+        'author_uk': 'Замовник · міська рада',
+        'static_image': '',
+    },
+    'default': {
+        'description_uk': (
+            'Замовили протокольний комплект для офіційного вручення — узгодили макет, формати A4/A3 '
+            'та терміни виготовлення.'
+        ),
+        'quote_uk': '«Комплект виглядав доречно на офіційному врученні.»',
+        'author_uk': 'Замовник · державна установа',
+        'static_image': '',
+    },
 }
 
 REVIEWS = [
     {
         'direction': DirectionSlug.HOME,
-        'title_uk': 'Комплект подяк для громади',
-        'description_uk': 'Серія з 24 робіт формату A4, єдине оформлення, персональні підписи.',
+        'title_uk': 'Реальні проєкти та відгуки',
+        'title_en': 'Real projects and reviews',
+        'description_uk': (
+            'Тут можна подивитися фото справжніх замовлень — протокольні комплекти, подяки, '
+            'серії для установ і бізнесу. Ми показуємо роботи після друку, упаковки та монтажу, '
+            'а не лише макети на екрані. Нижче — відгуки клієнтів, з якими пройшли весь шлях '
+            'від ідеї до вручення.'
+        ),
+        'description_en': (
+            'Browse photos of real orders — protocol sets, thanks and awards, series for '
+            'institutions and business. We show finished work after printing, packaging and '
+            'installation, not just on-screen layouts. Below are reviews from clients we '
+            'guided from first idea to delivery.'
+        ),
         'quote_uk': '«Отримали саме той рівень, який очікували від офіційного вручення.»',
-        'author_uk': 'Замовник · відділ культури',
-    },
-    {
-        'direction': DirectionSlug.PROTOCOL,
-        'quote_uk': '«Комплект виглядав доречно на офіційному врученні.»',
-        'author_uk': 'Замовник · міська рада',
+        'quote_en': '«We got exactly the level we expected from the official ceremony.»',
+        'author_uk': 'Відгук замовника · офіційне вручення',
+        'author_en': 'Client review · official ceremony',
     },
     {
         'direction': DirectionSlug.THANKS,

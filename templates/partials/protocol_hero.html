@@ -1,0 +1,35 @@
+{% load i18n pa_content static %}
+<section class="protocol-hero">
+  <div class="protocol-hero__media" aria-hidden="true">
+    {% block_image_url "protocol" "hero_image" as hero_img %}
+    {% if hero_img %}
+    <img
+      class="protocol-hero__img"
+      src="{{ hero_img }}"
+      alt=""
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    >
+    {% else %}
+    <img
+      class="protocol-hero__img"
+      src="{% static 'images/protocol-hero.jpg' %}"
+      alt=""
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    >
+    {% endif %}
+    <div class="protocol-hero__overlay"></div>
+  </div>
+  <div class="protocol-hero__content">
+    <h1 class="protocol-hero__title">{{ geo_headline }}</h1>
+    {% if geo_body %}
+    <p class="protocol-hero__lead">{{ geo_body }}</p>
+    {% endif %}
+    <button type="button" class="protocol-hero__btn" data-geo-open>
+      {% trans "Змінити регіон" %} ↗
+    </button>
+  </div>
+</section>

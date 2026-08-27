@@ -66,9 +66,20 @@ PROXY_SECTION_MAP: dict[str, tuple[type, ContentSection]] = {
 }
 
 
+def _make_section_admin(content_section: ContentSection) -> type[ModelAdmin]:
+    """Bind section via function scope — avoids NameError from `section = section` in class body."""
+
+    class SectionAdmin(SiteContentSectionAdminMixin, ModelAdmin):
+        section = content_section
+
+    SectionAdmin.__name__ = f'{content_section.admin_model_name}_admin'
+    SectionAdmin.__qualname__ = SectionAdmin.__name__
+    return SectionAdmin
+
+
 def register_site_content_admins(admin_site):
     for _model_name, (model_cls, content_section) in PROXY_SECTION_MAP.items():
-        class SectionAdmin(SiteContentSectionAdminMixin, ModelAdmin):
-            section = content_section
+        if admin_site.is_registered(model_cls):
+            continue
+        admin_site.register(model_cls, _make_section_admin(content_section))
 
-        admin_site.register(model_cls, SectionAdmin)

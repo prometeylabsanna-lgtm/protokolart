@@ -1,37 +1,20 @@
 {% extends "base.html" %}
 {% load static i18n pa_content %}
 
-{% block page_css %}
-<link rel="stylesheet" href="{% static 'css/pages.css' %}">
-{% endblock %}
-
 {% block content %}
-<section class="hero hero--bottom">
-  <div class="hero__media media-frame">
-    {% block_image_url "hotels" "hero_image" as hero_img %}
-    {% block_image_alt "hotels" "hero_image" as hero_alt %}
-    {% if hero_img %}
-    <img class="media-frame__img hero__video" src="{{ hero_img }}" alt="{{ hero_alt }}">
-    {% else %}
-    <div class="media-frame__placeholder">{% trans "HoReCa hero" %}</div>
-    {% endif %}
-  </div>
-  <div class="hero__overlay"></div>
-  <div class="hero__content">
-    <span class="hero__eyebrow">B2B</span>
-    <h1 class="hero__title">{% block_value "hotels" "hero_title" "Для готелів та колиб" %}</h1>
-    <p class="hero__text">{% block_value "hotels" "hero_lead" "Серійне оформлення номерів, ресторацій і зон рецепції." %}</p>
-    <div class="hero__actions">
-      <button type="button" class="btn btn--primary-light" data-lead-open data-lead-source="hotels">{% trans "Замовити розрахунок" %}</button>
-    </div>
+<section class="section section--compact section--tight-top service-page">
+  <div class="container">
+    {% include "partials/service_page_head.html" %}
   </div>
 </section>
 
 <section class="section">
   <div class="container package-grid">
     <div>
-      <span class="section__eyebrow">{% trans "Умови співпраці" %}</span>
-      <h2 class="section__title">{% trans "Оптові пакети" %}<br>{% trans "для об'єктів" %}</h2>
+      {% trans "Умови співпраці" as hotels_eyebrow %}
+      <span class="section__eyebrow">{{ hotels_eyebrow|accent_second_word }}</span>
+      {% trans "Оптові пакети для об'єктів" as hotels_packages_title %}
+      <h2 class="section__title">{{ hotels_packages_title|accent_second_word }}</h2>
     </div>
     <div>
       {% for package in packages %}
@@ -47,7 +30,8 @@
 <section class="section">
   <div class="container">
     <div class="gallery-section__head">
-      <h2 class="section__title">{% trans "Реалізовані об'єкти" %}</h2>
+      {% trans "Реалізовані об'єкти" as hotels_gallery_title %}
+      <h2 class="section__title">{{ hotels_gallery_title|accent_second_word }}</h2>
       <span class="gallery-section__hint">{% trans "Гортайте · натисніть для збільшення" %}</span>
     </div>
     <div class="gallery-grid">

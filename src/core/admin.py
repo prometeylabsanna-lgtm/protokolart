@@ -35,14 +35,14 @@ class GeoContextAdmin(ModelAdmin):
 
 @admin.register(WorkItem)
 class WorkItemAdmin(ModelAdmin):
-    list_display = ('label_uk', 'direction', 'sort_order', 'is_active')
-    list_filter = ('direction',)
+    list_display = ('label_uk', 'direction', 'region', 'sort_order', 'is_active')
+    list_filter = ('direction', 'region')
 
 
 @admin.register(ReviewCard)
 class ReviewCardAdmin(ModelAdmin):
-    list_display = ('title_uk', 'direction', 'is_active')
-    list_filter = ('direction',)
+    list_display = ('title_uk', 'direction', 'region', 'author_uk', 'is_active')
+    list_filter = ('direction', 'region')
 
 
 @admin.register(HotelPackage)

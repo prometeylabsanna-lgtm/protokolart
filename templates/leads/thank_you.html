@@ -1,11 +1,12 @@
 {% extends "base.html" %}
-{% load static i18n %}
+{% load static i18n pa_content %}
 
 {% block content %}
 <section class="section">
   <div class="container container--sm thank-you">
     <div class="thank-you__icon" aria-hidden="true">✓</div>
-    <h1 class="section__title">{% trans "Запит надіслано" %}</h1>
+    {% trans "Запит надіслано" as thank_title %}
+    <h1 class="section__title">{{ thank_title|accent_second_word }}</h1>
     <p class="section__lead">{% trans "Ми зв'яжемось із вами та надішлемо розрахунок." %}</p>
     <a class="btn btn--outline" href="{% url 'core:home' %}">{% trans "На головну" %}</a>
   </div>

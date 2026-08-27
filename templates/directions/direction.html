@@ -1,28 +1,10 @@
 {% extends "base.html" %}
 {% load static i18n pa_content %}
 
-{% block page_css %}
-<link rel="stylesheet" href="{% static 'css/pages.css' %}">
-{% endblock %}
-
 {% block content %}
-<section class="page-hero">
-  <div class="container page-hero__top">
-    {% include "partials/breadcrumbs.html" with parent_url=breadcrumb_home parent_label=breadcrumb_home_label current_label=page_title %}
-    <h1 class="page-hero__title">{{ page_title }}</h1>
-    <div class="page-hero__grid">
-      <p class="page-hero__lead">{{ hero_lead }}</p>
-      <button type="button" class="btn btn--outline" data-lead-open data-lead-source="{{ lead_source }}">{% trans "Замовити розрахунок" %}</button>
-    </div>
-  </div>
-  <div class="media-frame media-frame--4-3 page-hero-media">
-    {% block_image_url direction_slug "hero_image" as hero_img %}
-    {% block_image_alt direction_slug "hero_image" as hero_alt %}
-    {% if hero_img %}
-    <img class="media-frame__img" src="{{ hero_img }}" alt="{{ hero_alt }}">
-    {% else %}
-    <div class="media-frame__placeholder">{{ direction_slug }}</div>
-    {% endif %}
+<section class="section section--compact section--tight-top service-page">
+  <div class="container">
+    {% include "partials/service_page_head.html" with page_lead=hero_lead %}
   </div>
 </section>
 
@@ -32,7 +14,7 @@
 
 <section class="section">
   <div class="container">
-    <h2 class="section__title">{{ gallery_title }}</h2>
+    <h2 class="section__title">{{ gallery_title|accent_second_word }}</h2>
     <div class="gallery-grid">
       {% for work in works %}
       <article>
@@ -61,9 +43,10 @@
       {% endif %}
     </div>
     <div>
-      <span class="section__eyebrow">{% trans "Відгук" %}</span>
+      {% trans "Відгук" as review_eyebrow %}
+      <span class="section__eyebrow">{{ review_eyebrow|accent_second_word }}</span>
       {% if review.title_uk %}
-      <h2 class="section__title">{{ review|localized:"title" }}</h2>
+      <h2 class="section__title">{{ review|localized:"title"|accent_second_word }}</h2>
       {% endif %}
       <blockquote class="review-block__quote">{{ review|localized:"quote" }}</blockquote>
       <p class="review-block__author">{{ review|localized:"author" }}</p>

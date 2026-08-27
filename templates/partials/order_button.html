@@ -1,0 +1,9 @@
+{% load i18n %}
+<button
+  type="button"
+  class="site-header__order{% if extra_class %} {{ extra_class }}{% endif %}"
+  data-lead-open
+  data-lead-source="{{ lead_source|default:'home' }}"
+>
+  {% trans "Замовити розрахунок" %}
+</button>

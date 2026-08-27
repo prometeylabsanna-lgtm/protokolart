@@ -12,9 +12,22 @@ class DirectionSlug(models.TextChoices):
 
 class WorkItem(models.Model):
     direction = models.CharField(max_length=32, choices=DirectionSlug.choices)
+    region = models.ForeignKey(
+        'geo.Region',
+        on_delete=models.CASCADE,
+        related_name='works',
+        null=True,
+        blank=True,
+        verbose_name=_('Регіон'),
+    )
     label_uk = models.CharField(max_length=120)
     label_en = models.CharField(max_length=120, blank=True)
     image = models.ImageField(upload_to='works/', blank=True)
+    static_image = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text=_('Шлях від static/, напр. images/protocol-works/work-1.jpg'),
+    )
     sort_order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 
@@ -29,6 +42,14 @@ class WorkItem(models.Model):
 
 class ReviewCard(models.Model):
     direction = models.CharField(max_length=32, choices=DirectionSlug.choices)
+    region = models.ForeignKey(
+        'geo.Region',
+        on_delete=models.CASCADE,
+        related_name='reviews',
+        null=True,
+        blank=True,
+        verbose_name=_('Регіон'),
+    )
     title_uk = models.CharField(max_length=255, blank=True)
     title_en = models.CharField(max_length=255, blank=True)
     description_uk = models.TextField(blank=True)
@@ -38,6 +59,11 @@ class ReviewCard(models.Model):
     author_uk = models.CharField(max_length=255)
     author_en = models.CharField(max_length=255, blank=True)
     image = models.ImageField(upload_to='reviews/', blank=True)
+    static_image = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text=_('Шлях від static/, напр. images/protocol-review.jpg'),
+    )
     sort_order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 

@@ -1,51 +1,58 @@
-{% load i18n pa_content %}
+{% load i18n static pa_content %}
 <header class="site-header">
   <div class="site-header__inner container">
     <div class="site-header__left">
+      <button type="button" class="site-header__menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
+        {% trans "Меню" %}
+      </button>
       <button type="button" class="site-header__geo" data-geo-open aria-expanded="false">
-        <span class="site-header__geo-pin" aria-hidden="true"></span>
-        <span>{% if geo_region %}{{ geo_region.get_display_name }}{% else %}{{ site_settings.get_default_city }}{% endif %}</span>
+        <img class="site-header__geo-map" src="{% static 'images/icon-ukraine-map.png' %}" width="28" height="18" alt="" aria-hidden="true" decoding="async">
+        <span class="site-header__geo-label">{% if geo_region %}{{ geo_region.get_display_name }}{% else %}{{ site_settings.get_default_city }}{% endif %}</span>
       </button>
       {% if site_settings.phone %}
       <a class="site-header__phone" href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.phone }}</a>
       {% endif %}
     </div>
 
-    <a class="site-header__brand" href="{% url 'core:home' %}">
-      {% trans "ПроТокол" %} <span class="site-header__brand-accent">{% trans "Арт" %}</span>
-    </a>
+    <div class="site-header__center">
+      <a class="site-header__brand" href="{% url 'core:home' %}">
+        {% if request.resolver_match.url_name == 'home' %}
+        <h1 class="site-header__brand-text">Protokol<span class="site-header__brand-accent">Art</span></h1>
+        {% else %}
+        <span class="site-header__brand-text">Protokol<span class="site-header__brand-accent">Art</span></span>
+        {% endif %}
+      </a>
+    </div>
 
     <div class="site-header__right">
       <nav class="site-header__nav" aria-label="{% trans 'Головна навігація' %}">
-        <a class="site-header__nav-link" href="{% url 'directions:protocol' %}">{% trans "Протокол" %}</a>
-        <a class="site-header__nav-link" href="{% url 'directions:thanks' %}">{% trans "Подяки" %}</a>
-        <a class="site-header__nav-link" href="{% url 'directions:institutions' %}">{% trans "Установи" %}</a>
-        <a class="site-header__nav-link" href="{% url 'directions:hotels' %}">{% trans "Готелі" %}</a>
+        <div class="site-header__dropdown" data-nav-dropdown>
+          <button
+            type="button"
+            class="site-header__nav-link site-header__nav-trigger"
+            data-nav-dropdown-toggle
+            aria-expanded="false"
+            aria-controls="header-services-menu"
+          >
+            {% trans "Послуги" %}
+            <span class="site-header__nav-caret" aria-hidden="true"></span>
+          </button>
+          <div class="site-header__dropdown-panel" id="header-services-menu" hidden>
+            <a class="site-header__dropdown-link" href="{% url 'directions:protocol' %}">{% trans "Дизайнерські картини для офіційного протоколу" %}</a>
+            <a class="site-header__dropdown-link" href="{% url 'directions:thanks' %}">{% trans "Дизайнерські подяки, грамоти" %}</a>
+            <a class="site-header__dropdown-link" href="{% url 'directions:institutions' %}">{% trans "Дизайнерські картини для музеїв" %}</a>
+            <a class="site-header__dropdown-link" href="{% url 'directions:hotels' %}">{% trans "Дизайнерські картини для готелів та колиб" %}</a>
+            <a class="site-header__dropdown-link" href="{% url 'core:gallery' %}">{% trans "Галерея" %}</a>
+          </div>
+        </div>
+
+        <span class="site-header__nav-sep" aria-hidden="true"></span>
         <a class="site-header__nav-link" href="{% url 'blog:list' %}">{% trans "Блог" %}</a>
       </nav>
 
-      <div class="site-header__lang" data-qa="lang-switch">
-        {% get_current_language as CURRENT_LANG %}
-        <form action="{% url 'set_language' %}" method="post">
-          {% csrf_token %}
-          <input type="hidden" name="next" value="{% switch_language_url 'uk' %}">
-          <button type="submit" name="language" value="uk" class="site-header__lang-link{% if CURRENT_LANG == 'uk' %} is-active{% endif %}">UA</button>
-        </form>
-        <form action="{% url 'set_language' %}" method="post">
-          {% csrf_token %}
-          <input type="hidden" name="next" value="{% switch_language_url 'en' %}">
-          <button type="submit" name="language" value="en" class="site-header__lang-link{% if CURRENT_LANG == 'en' %} is-active{% endif %}">EN</button>
-        </form>
-      </div>
-
-      <button type="button" class="btn btn--outline site-header__cta" data-lead-open data-lead-source="{{ lead_source|default:'home' }}">
-        {% trans "Замовити розрахунок" %}
-      </button>
-
-      <button type="button" class="site-header__menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
-        <span class="site-header__menu-icon" aria-hidden="true"></span>
-        {% trans "Меню" %}
-      </button>
+      {% include "partials/order_button.html" %}
+      {% include "partials/order_button.html" with extra_class="site-header__order--compact" %}
+      {% include "partials/lang_switch.html" with extra_class="site-header__lang--header" %}
     </div>
   </div>
 </header>
@@ -56,19 +63,27 @@
     <button type="button" class="mobile-menu__close" data-menu-close>{% trans "Закрити" %} ✕</button>
   </div>
   <nav class="mobile-menu__nav" aria-label="{% trans 'Мобільне меню' %}">
-    <a class="mobile-menu__link" href="{% url 'core:home' %}">{% trans "Вітрина" %}</a>
-    <a class="mobile-menu__link" href="{% url 'directions:protocol' %}">{% trans "Офіційний протокол" %}</a>
-    <a class="mobile-menu__link" href="{% url 'directions:thanks' %}">{% trans "Подяки та грамоти" %}</a>
-    <a class="mobile-menu__link" href="{% url 'directions:institutions' %}">{% trans "Установи та бізнес" %}</a>
-    <a class="mobile-menu__link" href="{% url 'directions:hotels' %}">{% trans "Для готелів та колиб" %}</a>
+    <a class="mobile-menu__link" href="{% url 'core:gallery' %}">{% trans "Галерея" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:protocol' %}">{% trans "Дизайнерські картини для офіційного протоколу" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:thanks' %}">{% trans "Дизайнерські подяки, грамоти" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:institutions' %}">{% trans "Дизайнерські картини для музеїв" %}</a>
+    <a class="mobile-menu__link" href="{% url 'directions:hotels' %}">{% trans "Дизайнерські картини для готелів та колиб" %}</a>
     <a class="mobile-menu__link" href="{% url 'blog:list' %}">{% trans "Блог" %}</a>
   </nav>
+  <div class="mobile-menu__meta">
+    <button type="button" class="mobile-menu__geo" data-geo-open aria-expanded="false">
+      <img class="mobile-menu__geo-map" src="{% static 'images/icon-ukraine-map.png' %}" width="28" height="18" alt="" aria-hidden="true" decoding="async">
+      <span>{% if geo_region %}{{ geo_region.get_display_name }}{% else %}{{ site_settings.get_default_city }}{% endif %}</span>
+    </button>
+    {% include "partials/lang_switch.html" with extra_class="site-header__lang--menu" %}
+  </div>
   <div class="mobile-menu__footer">
     {% if site_settings.phone %}
     <a href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.phone }}</a>
     {% endif %}
-    <button type="button" class="btn btn--primary-dark" data-lead-open data-lead-source="{{ lead_source|default:'home' }}">
-      {% trans "Замовити розрахунок" %}
-    </button>
+    {% if site_settings.email %}
+    <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>
+    {% endif %}
+    {% include "partials/order_button.html" with extra_class="site-header__order--full" %}
   </div>
 </div>

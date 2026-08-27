@@ -9,7 +9,7 @@
 <section class="section">
   <div class="container">
     {% include "partials/breadcrumbs.html" with parent_url=breadcrumb_home parent_label=breadcrumb_home_label current_label=page_title %}
-    <h1 class="section__title">{{ page_title }}</h1>
+    <h1 class="section__title">{{ page_title|accent_second_word }}</h1>
     <div class="blog-grid">
       {% for post in posts %}
       <a class="blog-card" href="{{ post.get_absolute_url }}">
@@ -21,7 +21,7 @@
           {% endif %}
         </div>
         <span class="blog-card__meta">{{ post|localized:"category_label" }}{% if post.published_at %} · {{ post.published_at|date:"j E" }}{% endif %}</span>
-        <h2 class="blog-card__title">{{ post|localized:"title" }}</h2>
+        <h2 class="blog-card__title">{{ post|localized:"title"|accent_second_word }}</h2>
         <p class="section__lead">{{ post|localized:"lead" }}</p>
         <span class="link-arrow">{% trans "Читати" %} ↗</span>
       </a>
