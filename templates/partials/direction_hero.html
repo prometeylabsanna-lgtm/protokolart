@@ -5,6 +5,8 @@
     {% if hero_img %}
     <img
       class="protocol-hero__img"
+      data-parallax-fixed
+      data-parallax-fixed-speed="0.12"
       src="{{ hero_img }}"
       alt=""
       loading="eager"
@@ -14,6 +16,8 @@
     {% elif hero_fallback_static %}
     <img
       class="protocol-hero__img"
+      data-parallax-fixed
+      data-parallax-fixed-speed="0.12"
       src="{% static hero_fallback_static %}?v=2"
       alt=""
       loading="eager"
@@ -26,11 +30,11 @@
     <div class="protocol-hero__overlay"></div>
   </div>
   <div class="protocol-hero__content">
-    <h1 class="protocol-hero__title">{{ geo_headline }}</h1>
+    <h1 class="protocol-hero__title reveal reveal--up" data-reveal-delay="0">{{ geo_headline }}</h1>
     {% if geo_body %}
-    <p class="protocol-hero__lead">{{ geo_body }}</p>
+    <p class="protocol-hero__lead reveal reveal--up" data-reveal-delay="100">{{ geo_body }}</p>
     {% endif %}
-    <button type="button" class="protocol-hero__btn" data-geo-open>
+    <button type="button" class="protocol-hero__btn reveal reveal--up" data-reveal-delay="200" data-geo-open>
       {% trans "Змінити регіон" %} ↗
     </button>
   </div>

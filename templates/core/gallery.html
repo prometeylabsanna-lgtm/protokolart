@@ -12,7 +12,7 @@
 
     <div class="gallery-page__cases">
       {% for case in cases %}
-      <article class="gallery-case" id="case-{{ case.slug }}">
+      <article class="gallery-case reveal reveal--up" id="case-{{ case.slug }}" data-reveal-delay="{% if forloop.counter0 > 2 %}200{% else %}{{ forloop.counter0 }}00{% endif %}">
         <div class="gallery-case__layout">
           <div class="gallery-case__media">
             <div class="gallery-case__track" data-case-slider tabindex="0" aria-label="{% trans 'Фото проєкту' %}">
@@ -25,7 +25,7 @@
                 {% if slide.src %}data-src="{{ slide.src }}"{% endif %}
                 aria-label="{{ slide.label }}"
               >
-                <div class="media-frame media-frame--3-4">
+                <div class="media-frame media-frame--3-4 hover-zoom">
                   {% if slide.src %}
                   <img class="media-frame__img" src="{{ slide.src }}" alt="{{ slide.label }}" loading="lazy" decoding="async">
                   {% else %}
@@ -64,7 +64,7 @@
       {% endfor %}
     </div>
 
-    <div class="gallery-page__cta">
+    <div class="gallery-page__cta reveal reveal--up">
       <h2 class="gallery-page__cta-title">{% trans "Потрібен розрахунок під ваш формат і тираж?" %}</h2>
       <div class="gallery-page__cta-row">
         <div class="gallery-page__cta-meta">

@@ -16,14 +16,18 @@
 
 <section class="section protocol-gallery">
   <div class="container">
-    <div class="protocol-gallery__head">
+    <div class="protocol-gallery__head reveal reveal--up">
       <h2 class="section__title protocol-gallery__title">{{ gallery_title|accent_second_word }}</h2>
       <span class="protocol-gallery__hint">{% trans "Гортайте вбік" %} →</span>
     </div>
     <div class="works-carousel" tabindex="0" aria-label="{{ gallery_title }}">
       {% for work in works %}
-      <article class="works-carousel__item" aria-label="{{ work|localized:'label' }}">
-        <div class="media-frame media-frame--3-4">
+      <article
+        class="works-carousel__item reveal reveal--up"
+        aria-label="{{ work|localized:'label' }}"
+        data-reveal-delay="{% if forloop.counter0 > 4 %}400{% else %}{{ forloop.counter0 }}00{% endif %}"
+      >
+        <div class="media-frame media-frame--3-4 hover-zoom">
           {% if work.image %}
           <img class="media-frame__img" src="{{ work.image.url }}" alt="{{ work|localized:'label' }}" loading="lazy" decoding="async">
           {% elif work.static_image %}
@@ -49,7 +53,7 @@
 {% if review %}
 <section class="section section--soft">
   <div class="container review-block review-block--protocol">
-    <div class="media-frame media-frame--2-1 review-block__media">
+    <div class="media-frame media-frame--2-1 review-block__media hover-zoom reveal reveal--scale" data-reveal-delay="0">
       {% if review.image %}
       <img class="media-frame__img" src="{{ review.image.url }}" alt="{{ review|localized:'title' }}">
       {% elif review.static_image %}
@@ -64,7 +68,7 @@
       <div class="media-frame__placeholder media-frame__placeholder--empty" aria-hidden="true"></div>
       {% endif %}
     </div>
-    <div class="review-block__body">
+    <div class="review-block__body reveal reveal--up" data-reveal-delay="100">
       {% trans "Відгук" as review_eyebrow %}
       <span class="section__eyebrow">{{ review_eyebrow|accent_second_word }}</span>
       {% if review.title_uk %}
@@ -82,7 +86,7 @@
 
 <section class="section protocol-page__cta-section">
   <div class="container">
-    <div class="gallery-page__cta">
+    <div class="gallery-page__cta reveal reveal--up">
       <h2 class="gallery-page__cta-title">{{ cta_title }}</h2>
       <div class="gallery-page__cta-row">
         <div class="gallery-page__cta-meta">

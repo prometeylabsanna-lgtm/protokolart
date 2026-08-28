@@ -1,6 +1,6 @@
 {% load i18n pa_content %}
 {% include "partials/breadcrumbs.html" with parent_url=breadcrumb_home parent_label=breadcrumb_home_label current_label=breadcrumb_label|default:page_title %}
-<header class="service-page__head">
+<header class="service-page__head reveal reveal--up">
   <h1 class="section__title service-page__title">{{ page_title|accent_second_word }}</h1>
   {% if page_lead %}
   <p class="section__lead service-page__lead">{{ page_lead }}</p>

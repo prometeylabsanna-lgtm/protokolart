@@ -7,11 +7,12 @@
 
 .home-hero__media {
   position: relative;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   width: 100%;
   min-height: clamp(15rem, 58svh, 42rem);
   overflow: hidden;
-  background: var(--color-footer-surface);
+  background: var(--color-bg);
+  line-height: 0;
 }
 
 .home-hero__img,
@@ -27,6 +28,15 @@
   -webkit-object-fit: cover;
   object-fit: cover;
   object-position: center 42%;
+}
+
+.home-hero__video[data-parallax-fixed] {
+  inset: auto;
+  top: -14%;
+  left: 0;
+  width: 100%;
+  min-height: 0;
+  height: 128%;
 }
 
 .section--after-hero {

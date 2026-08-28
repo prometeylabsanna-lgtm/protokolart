@@ -9,6 +9,8 @@
     {% block_media_url "home" "hero_video" as hero_video %}
     <video
       class="home-hero__video"
+      data-parallax-fixed
+      data-parallax-fixed-speed="0.15"
       autoplay
       muted
       loop
@@ -25,17 +27,17 @@
 <section class="section section--compact section--after-hero">
   <div class="container">
     <div class="grid-advantages">
-      <article class="advantage">
+      <article class="advantage reveal reveal--up" data-reveal-delay="0">
         {% block_value "home" "advantage_1_title" "Прямий друк по дереву" as adv1_title %}
         <h2 class="advantage__title">{{ adv1_title }}</h2>
         <p class="advantage__text">{% block_value "home" "advantage_1_text" "Зображення входить у структуру деревини — без плівок і наклейок." %}</p>
       </article>
-      <article class="advantage">
+      <article class="advantage reveal reveal--up" data-reveal-delay="100">
         {% block_value "home" "advantage_2_title" "Формати A4 та A3" as adv2_title %}
         <h2 class="advantage__title">{{ adv2_title }}</h2>
         <p class="advantage__text">{% block_value "home" "advantage_2_text" "Єдиний стандарт для комплектів і серій будь-якого тиражу." %}</p>
       </article>
-      <article class="advantage">
+      <article class="advantage reveal reveal--up" data-reveal-delay="200">
         {% block_value "home" "advantage_3_title" "Ручне доопрацювання" as adv3_title %}
         <h2 class="advantage__title">{{ adv3_title }}</h2>
         <p class="advantage__text">{% block_value "home" "advantage_3_text" "Шліфування, кромка, олія — кожна робота проходить майстерню." %}</p>
@@ -46,7 +48,7 @@
 
 <section class="section section--tight-top" id="directions">
   <div class="container">
-    <header class="section-intro">
+    <header class="section-intro reveal reveal--up">
       {% trans "Оберіть свій напрям роботи" as directions_title %}
       <h2 class="section-intro__title">{{ directions_title|accent_second_word }}</h2>
       <p class="section-intro__lead">{% block_value "home" "directions_lead" "Кожен напрям має власні формати, тиражі та терміни. Розрахунок робимо під конкретне завдання." %}</p>
@@ -54,8 +56,12 @@
 
     <div class="directions-list">
       {% for card in direction_cards %}
-      <a class="direction-card{% if forloop.counter == 2 %} direction-card--reverse{% endif %}" href="{% url card.url_name %}">
-        <div class="media-frame media-frame--4-3">
+      <a
+        class="direction-card reveal reveal--up{% if forloop.counter == 2 %} direction-card--reverse{% endif %}"
+        href="{% url card.url_name %}"
+        data-reveal-delay="{% if forloop.counter0 > 4 %}400{% else %}{{ forloop.counter0 }}00{% endif %}"
+      >
+        <div class="media-frame media-frame--4-3 hover-zoom">
           {% block_image_url "home" card.image_key as card_img %}
           {% block_image_alt "home" card.image_key as card_alt %}
           {% if card_img %}
@@ -100,14 +106,14 @@
 {% if featured_review %}
 <section class="section section--soft">
   <div class="container review-block">
-    <div class="media-frame media-frame--4-3 review-block__media">
+    <div class="media-frame media-frame--4-3 review-block__media hover-zoom reveal reveal--scale" data-reveal-delay="0">
       {% if featured_review.image %}
       <img class="media-frame__img" src="{{ featured_review.image.url }}" alt="{{ featured_review|localized:'title' }}">
       {% else %}
       <div class="media-frame__placeholder">{% trans "Приклад роботи" %}</div>
       {% endif %}
     </div>
-    <div class="review-block__body">
+    <div class="review-block__body reveal reveal--up" data-reveal-delay="100">
       <h2 class="section__title">{{ featured_review|localized:"title" }}</h2>
       <p class="section__lead">{{ featured_review|localized:"description" }}</p>
       <a class="link-arrow review-block__gallery" href="{% url 'core:gallery' %}">{% trans "Переглянути галерею" %} ↗</a>
@@ -121,10 +127,10 @@
 <section class="section section--faq">
   <div class="container container--sm">
     {% trans "Часті питання" as faq_title %}
-    <h2 class="section__title section__title--faq">{{ faq_title|accent_second_word }}</h2>
+    <h2 class="section__title section__title--faq reveal reveal--up">{{ faq_title|accent_second_word }}</h2>
     <div class="faq-list">
       {% for item in faqs %}
-      <article class="faq-item">
+      <article class="faq-item reveal reveal--up" data-reveal-delay="{% if forloop.counter0 > 4 %}400{% else %}{{ forloop.counter0 }}00{% endif %}">
         <button type="button" class="faq-item__button" data-faq-toggle aria-expanded="false">
           <span>{{ item|localized:"question" }}</span>
           <span class="faq-item__sign">+</span>

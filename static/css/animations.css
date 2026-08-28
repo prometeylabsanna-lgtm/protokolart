@@ -1,0 +1,98 @@
+/* Scroll-reveal + soft hover — compositor-only (transform / opacity) */
+
+.reveal {
+  opacity: 0;
+  transition:
+    opacity var(--reveal-duration) var(--reveal-easing) var(--reveal-delay),
+    transform var(--reveal-duration) var(--reveal-easing) var(--reveal-delay);
+}
+
+.reveal--up {
+  transform: translateY(32px);
+}
+
+.reveal--scale {
+  transform: scale(0.94);
+}
+
+.reveal--right {
+  transform: translateX(-24px);
+}
+
+.reveal--left {
+  transform: translateX(24px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.hover-lift {
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.hover-zoom {
+  overflow: hidden;
+}
+
+.hover-zoom img,
+.hover-zoom .hover-zoom__target,
+.hover-zoom .media-frame__img {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .hover-zoom:hover img,
+  .hover-zoom:hover .hover-zoom__target,
+  .hover-zoom:hover .media-frame__img {
+    transform: scale(1.05);
+  }
+}
+
+/* Parallax media: taller than frame so translateY does not show edges */
+.home-hero__media [data-parallax-fixed],
+.protocol-hero__media [data-parallax-fixed] {
+  top: -14%;
+  bottom: auto;
+  height: 128%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hover-lift,
+  .hover-lift:hover,
+  .hover-zoom img,
+  .hover-zoom .hover-zoom__target,
+  .hover-zoom .media-frame__img,
+  .hover-zoom:hover img,
+  .hover-zoom:hover .hover-zoom__target,
+  .hover-zoom:hover .media-frame__img {
+    transition: none;
+    transform: none;
+  }
+
+  .home-hero__media [data-parallax-fixed],
+  .protocol-hero__media [data-parallax-fixed] {
+    top: 0;
+    height: 100%;
+    will-change: auto;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
