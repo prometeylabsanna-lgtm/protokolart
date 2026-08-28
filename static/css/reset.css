@@ -28,7 +28,7 @@ video {
   max-width: 100%;
 }
 
-img:not(.home-hero__img):not(.media-frame__img):not(.hero__video):not(.site-footer__img),
+img:not(.home-hero__img):not(.media-frame__img):not(.hero__video):not(.site-footer__img):not(.protocol-hero__img),
 video:not(.home-hero__video) {
   height: auto;
 }

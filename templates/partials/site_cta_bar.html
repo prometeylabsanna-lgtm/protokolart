@@ -1,0 +1,16 @@
+{% load i18n %}
+<aside class="site-cta-bar reveal reveal--up"{% if cta_id %} id="{{ cta_id }}"{% endif %}>
+  <div class="site-cta-bar__inner container">
+    <h2 class="site-cta-bar__title">
+      {% if cta_title %}{{ cta_title }}{% else %}{% trans "Потрібен розрахунок під ваш формат і тираж?" %}{% endif %}
+    </h2>
+    <button
+      type="button"
+      class="site-cta-bar__btn"
+      data-lead-open
+      data-lead-source="{{ lead_source|default:'site' }}"
+    >
+      {% trans "Замовити розрахунок" %}
+    </button>
+  </div>
+</aside>

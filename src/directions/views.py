@@ -32,17 +32,19 @@ DIRECTION_CTA = {
         'title': _('Потрібен розрахунок для музею чи установи?'),
         'run': _('від однієї роботи'),
         'review_alt': _('Приклад робіт для музею або установи'),
-        'hero_fallback': '',
+        'hero_fallback': 'images/institutions-hero.jpg',
         'gallery_fallback': _('Приклади робіт'),
     },
     'hotels': {
         'title': _('Потрібен розрахунок для готелю чи колиби?'),
         'run': _('від 10 робіт · серія'),
         'review_alt': _('Приклад оформлення готелю чи колиби'),
-        'hero_fallback': '',
+        'hero_fallback': 'images/hotels-hero.jpg',
         'gallery_fallback': _('Приклади робіт'),
     },
 }
+
+MIN_GALLERY_SLOTS = 5
 
 
 class DirectionPageView(TemplateView):
@@ -68,8 +70,6 @@ class DirectionPageView(TemplateView):
             get_block(blocks, page, 'gallery_title'),
             cta.get('gallery_fallback', _('Галерея')),
         )
-        ctx['cta_title'] = cta.get('title', _('Потрібен розрахунок?'))
-        ctx['cta_run'] = cta.get('run', _('від одного примірника'))
         ctx['review_image_alt'] = cta.get('review_alt', _('Приклад роботи на дереві'))
         ctx['breadcrumb_label'] = breadcrumb_label_for_page(
             self.request,
@@ -77,7 +77,9 @@ class DirectionPageView(TemplateView):
             page_label,
         )
         region = get_active_region(self.request)
-        ctx['works'] = works_for_direction(page, region)
+        works = list(works_for_direction(page, region))
+        ctx['works'] = works
+        ctx['gallery_placeholders'] = range(max(0, MIN_GALLERY_SLOTS - len(works)))
         ctx['review'] = review_for_direction(page, region)
         ctx['lead_source'] = page
         ctx['breadcrumb_home'] = reverse('core:home')

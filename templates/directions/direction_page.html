@@ -3,7 +3,7 @@
 
 {% block page_css %}
 <link rel="stylesheet" href="{% static 'css/gallery.css' %}">
-<link rel="stylesheet" href="{% static 'css/direction-protocol.css' %}">
+<link rel="stylesheet" href="{% static 'css/direction-protocol.css' %}?v=20260828g">
 {% endblock %}
 
 {% block content %}
@@ -37,14 +37,13 @@
           {% endif %}
         </div>
       </article>
-      {% empty %}
-      {% for _ in "12345" %}
+      {% endfor %}
+      {% for _ in gallery_placeholders %}
       <article class="works-carousel__item" aria-hidden="true">
         <div class="media-frame media-frame--3-4">
           <div class="media-frame__placeholder media-frame__placeholder--empty"></div>
         </div>
       </article>
-      {% endfor %}
       {% endfor %}
     </div>
   </div>
@@ -83,33 +82,4 @@
   </div>
 </section>
 {% endif %}
-
-<section class="section protocol-page__cta-section">
-  <div class="container">
-    <div class="gallery-page__cta reveal reveal--up">
-      <h2 class="gallery-page__cta-title">{{ cta_title }}</h2>
-      <div class="gallery-page__cta-row">
-        <div class="gallery-page__cta-meta">
-          <div class="gallery-page__cta-item">
-            <span class="gallery-page__cta-label">{% trans "Формат" %}</span>
-            <p class="gallery-page__cta-value">A4 / A3</p>
-          </div>
-          <div class="gallery-page__cta-item">
-            <span class="gallery-page__cta-label">{% trans "Тираж" %}</span>
-            <p class="gallery-page__cta-value">{{ cta_run }}</p>
-          </div>
-          <div class="gallery-page__cta-item">
-            <span class="gallery-page__cta-label">{% trans "Відповідь" %}</span>
-            <p class="gallery-page__cta-value">{% trans "того ж дня" %}</p>
-          </div>
-        </div>
-        <div class="gallery-page__cta-action">
-          <button type="button" class="btn btn--accent gallery-page__cta-btn" data-lead-open data-lead-source="{{ lead_source }}">
-            {% trans "Замовити розрахунок" %}
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 {% endblock %}

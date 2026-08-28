@@ -58,5 +58,5 @@ class BlogDetailView(DetailView):
         ctx['lead_source_detail'] = post.get_slug(lang)
         ctx['breadcrumb_blog'] = reverse('blog:list')
         ctx['breadcrumb_blog_label'] = _('Блог')
-        ctx['breadcrumb_current'] = ctx['page_title'][:40]
+        ctx['breadcrumb_current'] = ctx['page_title']
         return ctx

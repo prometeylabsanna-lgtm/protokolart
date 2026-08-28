@@ -63,32 +63,9 @@
       </article>
       {% endfor %}
     </div>
-
-    <div class="gallery-page__cta reveal reveal--up">
-      <h2 class="gallery-page__cta-title">{% trans "Потрібен розрахунок під ваш формат і тираж?" %}</h2>
-      <div class="gallery-page__cta-row">
-        <div class="gallery-page__cta-meta">
-          <div class="gallery-page__cta-item">
-            <span class="gallery-page__cta-label">{% trans "Формат" %}</span>
-            <p class="gallery-page__cta-value">{% trans "будь-який розмір" %}</p>
-          </div>
-          <div class="gallery-page__cta-item">
-            <span class="gallery-page__cta-label">{% trans "Тираж" %}</span>
-            <p class="gallery-page__cta-value">{% trans "від одного примірника" %}</p>
-          </div>
-          <div class="gallery-page__cta-item">
-            <span class="gallery-page__cta-label">{% trans "Відповідь" %}</span>
-            <p class="gallery-page__cta-value">{% trans "того ж дня" %}</p>
-          </div>
-        </div>
-        <div class="gallery-page__cta-action">
-          <button type="button" class="btn btn--accent gallery-page__cta-btn" data-lead-open data-lead-source="{{ lead_source }}">
-            {% trans "Замовити розрахунок" %}
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
+
+  {% include "partials/site_cta_bar.html" with lead_source=lead_source %}
 </section>
 {% endblock %}
 

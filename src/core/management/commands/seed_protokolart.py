@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
+from src.blog.bodies import ARTICLE_BODIES_UK
 from src.blog.models import BlogPost
 from src.core.block_defaults import BLOCK_META, ensure_block
 from src.core.models import FAQItem, SiteSettings
@@ -72,7 +73,12 @@ class Command(BaseCommand):
     def _seed_works(self):
         default_region = Region.objects.filter(code='default').first()
         for direction, items in WORKS.items():
-            if direction in (DirectionSlug.PROTOCOL, DirectionSlug.THANKS):
+            if direction in (
+                DirectionSlug.PROTOCOL,
+                DirectionSlug.THANKS,
+                DirectionSlug.INSTITUTIONS,
+                DirectionSlug.HOTELS,
+            ):
                 continue
             for idx, label in enumerate(items, start=1):
                 WorkItem.objects.update_or_create(
@@ -83,6 +89,8 @@ class Command(BaseCommand):
                 )
         self._seed_protocol_works()
         self._seed_thanks_works()
+        self._seed_institutions_works()
+        self._seed_hotels_works()
 
     def _seed_protocol_works(self):
         WorkItem.objects.filter(direction=DirectionSlug.PROTOCOL, region__isnull=True).delete()
@@ -111,6 +119,30 @@ class Command(BaseCommand):
                 sort_order=idx,
             )
 
+    def _seed_institutions_works(self):
+        default_region = Region.objects.filter(code='default').first()
+        WorkItem.objects.filter(direction=DirectionSlug.INSTITUTIONS).delete()
+        for idx, (label, static_image) in enumerate(INSTITUTIONS_WORKS, start=1):
+            WorkItem.objects.create(
+                direction=DirectionSlug.INSTITUTIONS,
+                region=default_region,
+                label_uk=label,
+                static_image=static_image,
+                sort_order=idx,
+            )
+
+    def _seed_hotels_works(self):
+        default_region = Region.objects.filter(code='default').first()
+        WorkItem.objects.filter(direction=DirectionSlug.HOTELS).delete()
+        for idx, (label, static_image) in enumerate(HOTELS_WORKS, start=1):
+            WorkItem.objects.create(
+                direction=DirectionSlug.HOTELS,
+                region=default_region,
+                label_uk=label,
+                static_image=static_image,
+                sort_order=idx,
+            )
+
     def _seed_gallery_titles(self):
         for page in ('protocol', 'thanks', 'institutions', 'hotels'):
             block = ensure_block(page, 'gallery_title')
@@ -133,6 +165,7 @@ class Command(BaseCommand):
                     'description_en': item.get('description_en', ''),
                     'quote_uk': item['quote_uk'],
                     'quote_en': item.get('quote_en', ''),
+                    'static_image': item.get('static_image', ''),
                     'sort_order': item.get('sort_order', 0),
                 },
             )
@@ -168,7 +201,8 @@ class Command(BaseCommand):
     def _seed_blog(self):
         now = timezone.now()
         for item in BLOG_POSTS:
-            BlogPost.objects.get_or_create(
+            body_uk = ARTICLE_BODIES_UK.get(item['slug_uk'], item['body_uk'])
+            post, created = BlogPost.objects.get_or_create(
                 slug_uk=item['slug_uk'],
                 defaults={
                     'slug_en': item.get('slug_en') or None,
@@ -178,7 +212,7 @@ class Command(BaseCommand):
                     'category_label_en': item.get('category_en', ''),
                     'lead_uk': item['lead_uk'],
                     'lead_en': item.get('lead_en', ''),
-                    'body_uk': item['body_uk'],
+                    'body_uk': body_uk,
                     'body_en': item.get('body_en', ''),
                     'meta_title_uk': item['title_uk'],
                     'meta_description_uk': item['lead_uk'],
@@ -186,6 +220,22 @@ class Command(BaseCommand):
                     'published_at': now,
                 },
             )
+            if not created:
+                post.body_uk = body_uk
+                post.lead_uk = item['lead_uk']
+                post.meta_description_uk = item['lead_uk']
+                post.is_published = True
+                if not post.published_at:
+                    post.published_at = now
+                post.save(
+                    update_fields=[
+                        'body_uk',
+                        'lead_uk',
+                        'meta_description_uk',
+                        'is_published',
+                        'published_at',
+                    ]
+                )
 
 
 GEO_PAGES = [
@@ -220,6 +270,17 @@ WORKS = {
 THANKS_WORKS = [
     ('Галич 1125 років', 'images/thanks-works/work-1.jpg'),
     ('Галич · міська рада', 'images/thanks-works/work-2.jpg'),
+]
+
+INSTITUTIONS_WORKS = [
+    ('Етнографічна експозиція', 'images/institutions-works/work-1.jpg'),
+    ('Ходорів · історична серія', 'images/institutions-works/work-2.jpg'),
+    ('Архівні краєвиди', 'images/institutions-works/work-3.jpg'),
+]
+
+HOTELS_WORKS = [
+    ('Верховина · 600 років', 'images/hotels-works/work-1.jpg'),
+    ('Галич 1125', 'images/hotels-works/work-2.jpg'),
 ]
 
 PROTOCOL_WORK_LABELS = [
@@ -264,7 +325,7 @@ REGION_PROTOCOL_REVIEWS = {
         ),
         'author_uk': 'Замовник · міська рада',
         'author_en': 'Client · city council',
-        'static_image': 'images/protocol-review.jpg',
+        'static_image': 'images/direction-review.jpg',
     },
     'lviv': {
         'description_uk': (
@@ -273,7 +334,7 @@ REGION_PROTOCOL_REVIEWS = {
         ),
         'quote_uk': '«Роботи виглядали доречно на урочистому засіданні — формат і символіка збіглись із регламентом.»',
         'author_uk': 'Замовник · міська рада',
-        'static_image': '',
+        'static_image': 'images/direction-review.jpg',
     },
     'kharkiv': {
         'description_uk': (
@@ -282,7 +343,7 @@ REGION_PROTOCOL_REVIEWS = {
         ),
         'quote_uk': '«Комплект прийняли без зауважень — якість друку і кромки на рівні очікувань.»',
         'author_uk': 'Замовник · державна установа',
-        'static_image': '',
+        'static_image': 'images/direction-review.jpg',
     },
     'odesa': {
         'description_uk': (
@@ -291,7 +352,7 @@ REGION_PROTOCOL_REVIEWS = {
         ),
         'quote_uk': '«На врученні роботи виглядали акуратно і офіційно — саме те, що потрібно для протоколу.»',
         'author_uk': 'Замовник · міська рада',
-        'static_image': '',
+        'static_image': 'images/direction-review.jpg',
     },
     'default': {
         'description_uk': (
@@ -300,7 +361,7 @@ REGION_PROTOCOL_REVIEWS = {
         ),
         'quote_uk': '«Комплект виглядав доречно на офіційному врученні.»',
         'author_uk': 'Замовник · державна установа',
-        'static_image': '',
+        'static_image': 'images/direction-review.jpg',
     },
 }
 
@@ -342,6 +403,7 @@ REVIEWS = [
         'quote_en': '«People held the pieces and asked where such work is made.»',
         'author_uk': 'Замовник · громадська організація',
         'author_en': 'Client · NGO',
+        'static_image': 'images/direction-review.jpg',
     },
     {
         'direction': DirectionSlug.INSTITUTIONS,
@@ -359,6 +421,7 @@ REVIEWS = [
         'quote_en': '«A series of 18 pieces gathered the space — walls stopped being just walls.»',
         'author_uk': 'Замовник · освітній заклад',
         'author_en': 'Client · education venue',
+        'static_image': 'images/direction-review.jpg',
     },
     {
         'direction': DirectionSlug.HOTELS,
@@ -376,6 +439,7 @@ REVIEWS = [
         'quote_en': '«The series feels consistent in rooms and lobby — guests notice it right away.»',
         'author_uk': 'Замовник · готельно-ресторанний бізнес',
         'author_en': 'Client · hospitality',
+        'static_image': 'images/direction-review.jpg',
     },
 ]
 

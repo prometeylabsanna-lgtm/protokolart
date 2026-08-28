@@ -1,6 +1,7 @@
 from django import template
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
+import re
 
 from src.core.block_utils import block_alt, block_image, block_text, block_url
 from src.core.i18n_utils import localized_field
@@ -76,3 +77,57 @@ def accent_second_word(value) -> str:
         else:
             out.append(safe)
     return mark_safe(' '.join(out))
+
+
+_LINK_RE = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
+
+
+def _inline_links(text: str) -> str:
+    parts: list[str] = []
+    last = 0
+    for match in _LINK_RE.finditer(text):
+        parts.append(escape(text[last:match.start()]))
+        label, href = match.group(1), match.group(2).strip()
+        allowed = href.startswith('/') or href.startswith('https://protokolart.com.ua')
+        if allowed and not href.startswith('//'):
+            parts.append(f'<a href="{escape(href)}">{escape(label)}</a>')
+        else:
+            parts.append(escape(match.group(0)))
+        last = match.end()
+    parts.append(escape(text[last:]))
+    return ''.join(parts)
+
+
+@register.filter(is_safe=True)
+def blog_richtext(value) -> str:
+    """Render blog body: ## / ### headings, paragraphs, [label](/path/) links."""
+    text = str(value or '').replace('\r\n', '\n').strip()
+    if not text:
+        return ''
+
+    blocks: list[str] = []
+    paragraph: list[str] = []
+
+    def flush_paragraph() -> None:
+        if not paragraph:
+            return
+        blocks.append(f'<p>{_inline_links(" ".join(paragraph))}</p>')
+        paragraph.clear()
+
+    for raw_line in text.split('\n'):
+        line = raw_line.strip()
+        if not line:
+            flush_paragraph()
+            continue
+        if line.startswith('### '):
+            flush_paragraph()
+            blocks.append(f'<h3>{_inline_links(line[4:].strip())}</h3>')
+            continue
+        if line.startswith('## '):
+            flush_paragraph()
+            blocks.append(f'<h2>{_inline_links(line[3:].strip())}</h2>')
+            continue
+        paragraph.append(line)
+
+    flush_paragraph()
+    return mark_safe('\n'.join(blocks))

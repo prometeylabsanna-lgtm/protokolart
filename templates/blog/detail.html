@@ -3,35 +3,45 @@
 
 {% block page_css %}
 <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/blog.css' %}">
 {% endblock %}
 
 {% block title %}{{ post|localized:"title" }}{% endblock %}
 {% block meta_description %}{{ post|localized:"meta_description" }}{% endblock %}
 
 {% block content %}
-<article class="section">
-  <div class="container container--md">
+<article class="section section--compact section--tight-top service-page blog-article">
+  <div class="container">
     {% include "partials/breadcrumbs.html" with parent_url=breadcrumb_blog parent_label=breadcrumb_blog_label current_label=breadcrumb_current %}
-    <span class="section__eyebrow reveal reveal--up" data-reveal-delay="0">{{ post|localized:"category_label" }}{% if post.published_at %} · {{ post.published_at|date:"j E Y" }}{% endif %}</span>
-    <h1 class="section__title reveal reveal--up" data-reveal-delay="100">{{ post|localized:"title"|accent_second_word }}</h1>
-    <p class="blog-article__intro reveal reveal--up" data-reveal-delay="200">{{ post|localized:"lead" }}</p>
-  </div>
-  <div class="media-frame page-hero-media hover-zoom reveal reveal--scale">
-    {% if post.cover %}
-    <img class="media-frame__img" src="{{ post.cover.url }}" alt="{{ post|localized:'cover_alt' }}">
-    {% else %}
-    <div class="media-frame__placeholder">{% trans "Обкладинка статті" %}</div>
-    {% endif %}
-  </div>
-  <div class="container container--sm blog-article__body reveal reveal--up">
-    {{ post|localized:"body"|linebreaks }}
-    <button type="button" class="btn btn--outline" data-lead-open data-lead-source="blog">{% trans "Замовити розрахунок" %}</button>
+
+    <div class="blog-article__hero reveal reveal--up">
+      <div class="blog-article__hero-text">
+        <h1 class="blog-article__title">{{ post|localized:"title"|accent_second_word }}</h1>
+      </div>
+      <div class="blog-article__hero-media">
+        <div class="media-frame blog-article__cover hover-zoom">
+          {% if post.cover %}
+          <img class="media-frame__img" src="{{ post.cover.url }}" alt="{{ post|localized:'cover_alt' }}">
+          {% else %}
+          <div class="media-frame__placeholder">{% trans "Обкладинка статті" %}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-article__body reveal reveal--up" data-reveal-delay="100">
+      {{ post|localized:"body"|blog_richtext }}
+    </div>
+
+    <div class="blog-article__actions reveal reveal--up" data-reveal-delay="200">
+      <a class="btn btn--outline" href="{% url 'core:home' %}">{% trans "Перейти на головну" %}</a>
+      <a class="btn btn--outline" href="{% url 'core:gallery' %}">{% trans "Перейти в галерею" %}</a>
+      <button type="button" class="btn btn--primary-dark" data-lead-open data-lead-source="blog">{% trans "Замовити розрахунок" %}</button>
+    </div>
   </div>
 </article>
 
-<div class="blog-floating-cta">
-  <button type="button" class="btn btn--primary-dark" data-lead-open data-lead-source="blog">{% trans "Замовити розрахунок" %}</button>
-</div>
+{% include "partials/site_cta_bar.html" with lead_source=lead_source %}
 {% endblock %}
 
 {% block page_js %}

@@ -238,7 +238,7 @@
 }
 
 .section--tight-top {
-  padding-top: clamp(1.75rem, 3.5vw, 3rem);
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .section-intro {
